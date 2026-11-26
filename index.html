@@ -476,6 +476,32 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 .sbar .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px;font-weight:700}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.rbox{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;background:var(--soft);display:grid;gap:16px;grid-template-columns:1.2fr 1fr;align-items:center}
+.rbox.met{border-color:color-mix(in srgb,var(--sun) 60%,var(--line))}.rbox.risk .rmsg{color:var(--coral)}
+.rmain{display:flex;gap:14px;align-items:center}.rflame{font-size:46px;line-height:1;filter:grayscale(1);opacity:.55}.rbox.met .rflame,.rbox.risk .rflame{filter:none;opacity:1}
+.rbox:not(.met) .rflame{animation:none}.rbox.met .rflame{animation:rpulse 2.4s ease-in-out infinite}@keyframes rpulse{50%{transform:scale(1.08)}}
+.rnum{font-size:15px;color:var(--mute);font-weight:700}.rnum b{font-family:var(--f-display);font-size:34px;color:var(--ink);margin-right:4px}.rmsg{margin-top:2px;font-size:14px}
+.rbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#FFB800,#FF6B5A);border-radius:6px;transition:width .8s}
+.rlab{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:14px;gap:10px}
+.rgoals[hidden],.rmedals[hidden]{display:none!important}
+.rgoals{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rgoals button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font:600 13px inherit;font-family:inherit;cursor:pointer}.rgoals button.on{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.rweek{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.rday{display:flex;flex-direction:column;align-items:center;gap:3px}.rday span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-size:16px}
+.rday.ok span{background:color-mix(in srgb,#FFB800 30%,var(--bg));border-color:var(--sun)}.rday.fz span{border-color:var(--sky)}.rday.half span{font-weight:900;color:var(--sun)}.rday.today span{outline:2px dashed var(--sun);outline-offset:2px}
+.rday small{font-size:11px;color:var(--mute);text-transform:capitalize;font-weight:700}
+.rstats{grid-column:1/-1;display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--mute);align-items:center}.rstats b{color:var(--ink)}.rstats .pick{margin-left:auto}
+.rmedals{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.rmedals .tnote{grid-column:1/-1}
+.rmed{text-align:center;padding:10px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);opacity:.45;filter:grayscale(1)}.rmed.on{opacity:1;filter:none;border-color:var(--sun)}
+.rmed span{font-size:26px;display:block}.rmed small{font-size:11px;font-weight:700;line-height:1.2;display:block;margin-top:4px}
+.rchip{font-style:normal;font-weight:800;font-size:13px;margin-left:6px;background:color-mix(in srgb,#FFB800 25%,transparent);padding:2px 7px;border-radius:999px}
+.rtoast{position:fixed;left:50%;top:18px;z-index:300;transform:translate(-50%,-30px);opacity:0;display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;box-shadow:0 14px 34px -10px rgba(0,0,0,.5);transition:.35s;max-width:calc(100vw - 32px)}
+.rtoast.on{transform:translate(-50%,0);opacity:1}.rtoast span{font-size:22px}
+@media (max-width:480px){.who:has(.rchip) span{max-width:56px}.rchip{margin-left:0;padding:2px 5px;font-size:12px}.who{gap:6px}}
+@media (max-width:700px){.rbox{grid-template-columns:1fr;padding:16px}.rday span{width:30px;height:30px;font-size:14px}.rstats .pick{margin-left:0}}
+.srsbox.nb{border-left-color:var(--coral)}.srsbox.nb.due{border-left-color:var(--coral);background:color-mix(in srgb,#FF6B5A 6%,var(--soft))}
+.nbbtns{display:flex;gap:8px;flex-wrap:wrap}
+.nbmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px;align-items:center}.nbact{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nblist s{color:var(--coral)}
 /* herramientas flotantes: diccionario, traductor y voz */
 .fab{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--navy);color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(24,32,58,.55)}
 .fab:hover{background:#26305a}.fab svg{width:20px;height:20px}
@@ -577,7 +603,9 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
   </div></section>
 
   <section class="block gut" id="niveles"><div class="in">
+    <div id="rachaHome"></div>
     <div id="srsHome"></div>
+    <div id="nbHome"></div>
     <div class="head">
       <div class="eyebrow">Niveles</div>
       <h2>Elige hasta dónde quieres llegar</h2>
@@ -654,15 +682,15 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
   <div class="ex-body gut" id="exBody"></div>
 </div>
 
-<script src="practice-extra.js?v=1795235025"></script>
-<script src="vocab-extra.js?v=1795235025"></script>
-<script src="vocab.js?v=1795235025"></script>
-<script src="readings.js?v=1795235025"></script>
-<script src="explain.js?v=1795235025"></script>
-<script src="pron.js?v=1795235025"></script>
-<script src="dict.js?v=1795235025"></script>
-<script src="lessons.js?v=1795235025"></script>
-<script src="grammar.js?v=1795235025"></script>
+<script src="practice-extra.js?v=1795718743"></script>
+<script src="vocab-extra.js?v=1795718743"></script>
+<script src="vocab.js?v=1795718743"></script>
+<script src="readings.js?v=1795718743"></script>
+<script src="explain.js?v=1795718743"></script>
+<script src="pron.js?v=1795718743"></script>
+<script src="dict.js?v=1795718743"></script>
+<script src="lessons.js?v=1795718743"></script>
+<script src="grammar.js?v=1795718743"></script>
 <script>
 const LV=[
   {k:"A1",name:"Principiante",lo:90,hi:100,can:"Te presentas y entiendes frases muy básicas.",bg:"#FFE7A3",w:["Hello!","Hi :)"]},
@@ -773,7 +801,7 @@ function tween(el,to,suffix="",dec=0){
     el.innerHTML=(from+(to-from)*e).toFixed(dec)+suffix;if(p<1)requestAnimationFrame(f)})(t0);
 }
 
-function render(){if(typeof renderSrs==="function")renderSrs();
+function render(){if(typeof renderSrs==="function")renderSrs();if(typeof renderRacha==="function")renderRacha();if(typeof renderNotebook==="function")renderNotebook();
   const k=LV[S.target].k,total=Math.max(0,Math.round(hrs(LV[S.target])-hoursAt(S.startPts)));
   const from=S.startPts?`desde ${lvOf(S.startPts).k} · ${lvOf(S.startPts).pct} %`:"desde cero";
   $("fromLbl").textContent=from;$("sFrom").textContent="Partiendo "+from;$("fromReset").hidden=!S.startPts;
@@ -963,7 +991,7 @@ const exam=$("exam"),body=$("exBody");
 function newExam(){X={step:0,name:"",email:"",idx:0,sel:null,plays:0,ans:{listen:[],written:[]},essay:"",sp:[],spSkip:false,spErr:null,result:null}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-exam]")){newExam();const st=curStudent();if(st){X.name=st.name;X.email=st.email||"";X.step=1;X.forced=mustPlace()}
   OV="exam";exam.hidden=false;document.body.style.overflow="hidden";renderCloseBtn(false);exRender()}});
-function closeExam(){OV=null;if(typeof stopScene==="function")stopScene();LVBACK=null;if(typeof stopReader==="function")stopReader();body.style.maxWidth="";stopRec();stopSpeak();exam.hidden=true;document.body.style.overflow="";renderCloseBtn()}
+function closeExam(){OV=null;if(typeof stopScene==="function")stopScene();LVBACK=null;if(typeof stopReader==="function")stopReader();body.style.maxWidth="";stopRec();stopSpeak();exam.hidden=true;document.body.style.overflow="";renderCloseBtn();if(typeof renderRacha==="function"){renderRacha();renderSrs();renderNotebook()}}
 function renderCloseBtn(confirm){if(OV==="who"&&!curStudent()){$("exCloseWrap").innerHTML="";return}if(OV==="exam"&&X&&X.forced&&X.step<5){$("exCloseWrap").innerHTML=`<button class="ex-close" id="exOut">Cerrar sesión</button>`;$("exOut").onclick=()=>{stopRec();stopSpeak();logout()};return}$("exCloseWrap").innerHTML=confirm?`<div class="ex-confirm">¿Salir? Se pierde el progreso. <button id="exYes">Salir</button><button class="no" id="exNo">Seguir</button></div>`:`<button class="ex-close" id="exClose">Salir ✕</button>`;
   if(confirm){$("exYes").onclick=closeExam;$("exNo").onclick=()=>renderCloseBtn(false)}else $("exClose").onclick=()=>needConfirm()?renderCloseBtn(true):closeExam()}
 let OV=null;
@@ -1158,7 +1186,8 @@ function lockReason(L){const pl=placedOf(curStudent());return pl==null?"Primero 
 function requirePlacement(){if(!mustPlace())return false;newExam();const st=curStudent();X.name=st.name;X.email=st.email||"";X.step=1;X.forced=true;
   OV="exam";exam.hidden=false;document.body.style.overflow="hidden";renderCloseBtn(false);exRender();return true}
 function renderWho(){const st=curStudent(),b=$("whoBtn");
-  b.innerHTML=st?`<b>${esc(st.name.trim()[0].toUpperCase())}</b><span>${esc(st.name.split(" ")[0])} · Mi cuenta</span>`:`<b>+</b><span>Entrar</span>`;
+  const rs=st&&typeof rStreak==="function"?rStreak(st):0;
+  b.innerHTML=st?`<b>${esc(st.name.trim()[0].toUpperCase())}</b><span>${esc(st.name.split(" ")[0])} · Mi cuenta</span>${rs?`<em class="rchip" title="Racha de ${rs} días">🔥${rs}</em>`:""}`:`<b>+</b><span>Entrar</span>`;
   b.setAttribute("aria-label",st?`Estudiando como ${st.name}. Mi cuenta`:"Entrar")}
 $("whoBtn").onclick=()=>{OV="who";exam.hidden=false;document.body.style.overflow="hidden";renderCloseBtn(false);whoView(null,curStudent()?"account":null)};
 
@@ -1262,7 +1291,7 @@ function srsItem(x){const pool=vocabOf(x.L),v=pool.find(y=>y.w===x.w);if(!v)retu
     :kind==="dict"?{t:"dict",say:v.w}:{t:"oral",text:ex};
   return{...it,_srs:x.k}}
 function srsReview(){const due=shuffle(srsDue()).slice(0,20),items=due.map(srsItem).filter(Boolean);if(!items.length){render();return}
-  LVBACK=null;runSet({L:due[0].L,title:`Repaso de hoy · ${items.length} palabras`,items,pass:PASS,again:srsReview,
+  LVBACK=null;runSet({L:due[0].L,title:`Repaso de hoy · ${items.length} palabras`,items,pass:PASS,again:srsReview,noNotebook:true,
     passMsg:"¡Repaso hecho! Las palabras que acertaste vuelven en unos días; las que fallaste, mañana.",
     failMsg:"Las palabras que fallaste vuelven mañana. Las que acertaste suben de nivel y vuelven en unos días.",
     save:()=>{const db=loadDB(),st=db.find(s=>s.id===S.student);if(!st||!st.srs)return;
@@ -1275,7 +1304,7 @@ function renderSrs(){const box=$("srsHome");if(!box)return;const st=curStudent()
   if(!all.length){box.innerHTML=`<div class="srsbox"><div><b>Repaso diario de vocabulario</b><span>Cuando apruebes una lección o marques palabras como aprendidas, aparecerán aquí para repasarlas a los 1, 3, 7, 14 y 30 días. Así no se te olvidan.</span></div></div>`;return}
   const next=all.filter(x=>x.due>=day0()+DAYMS).sort((a,b)=>a.due-b.due)[0],strong=all.filter(x=>x.b>=3).length;
   box.innerHTML=`<div class="srsbox ${due?"due":""}"><div><b>${due?`Hoy tienes ${due} ${due===1?"palabra":"palabras"} para repasar`:"Repaso al día ✓"}</b>
-    <span>${all.length} palabras en repaso · ${strong} ya firmes${streak?` · racha de ${streak} ${streak===1?"día":"días"} 🔥`:""}${!due&&next?` · próximo repaso: ${new Date(next.due).toLocaleDateString("es",{weekday:"long",day:"numeric",month:"short"})}`:""}</span></div>
+    <span>${all.length} palabras en repaso · ${strong} ya firmes${streak?` · repasando ${streak} ${streak===1?"día":"días"} seguidos`:""}${!due&&next?` · próximo repaso: ${new Date(next.due).toLocaleDateString("es",{weekday:"long",day:"numeric",month:"short"})}`:""}</span></div>
     ${due?`<button class="btn sun" id="srsGo">Repasar ahora · ${Math.min(due,20)}</button>`:""}</div>`;
   if($("srsGo"))$("srsGo").onclick=srsReview}
 
@@ -1465,7 +1494,7 @@ function qNext(){
   if(it.t!=="write"&&it.t!=="talk")Q.ans.push({it,pts,given,acc});
   Q.i++;Q.sel=null;Q.plays=0;Q.typed="";Q.said="";Q.err=null;Q.noMic=false;Q.ord=null;
   if(Q.i>=Q.items.length){
-    Q.done=true;Q.pct=Math.round(Q.ans.reduce((s,a)=>s+a.pts,0)/Q.items.length*100);Q.passed=Q.pct>=Q.cfg.pass;
+    Q.done=true;Q.saved=typeof nbSaveFromSet==="function"?nbSaveFromSet():0;Q.pct=Math.round(Q.ans.reduce((s,a)=>s+a.pts,0)/Q.items.length*100);Q.passed=Q.pct>=Q.cfg.pass;
     Q.cfg.save(Q.pct,Q.passed);render();renderResults();
   }
   qRender();
@@ -1480,15 +1509,18 @@ function qResult(){
   body.innerHTML=`<div class="result"><div class="rwho">${esc(c.title)} · ${esc(curStudent()?curStudent().name:"")}</div><div class="lv">${Q.pct} <span>%</span></div><p>${msg}</p></div>
     <div class="sbars">${sk(["mc","fill","order"],"Escritura","var(--sun)")}${sk(["write"],"Redacción","var(--mint)")}${sk(["listen","dict"],"Escucha","var(--sky)")}${sk(["oral","talk"],"Habla","var(--coral)")}</div>
     ${c.topics?topicReport():""}
-    <ul class="review">${Q.ans.map(a=>`<li class="${a.pts===1?"ok":a.pts>0?"half":""}">
+    ${Q.saved?`<div class="tipbox" style="margin-top:22px">📒 ${Q.saved===1?"La pregunta que fallaste quedó guardada":`Las ${Q.saved} preguntas que fallaste quedaron guardadas`} en tu <button class="linkbtn" id="qNb">cuaderno de errores</button>. Te las vuelvo a preguntar mañana. Toca «🧠 ¿Por qué?» para entender cada una.</div>`:""}
+    <ul class="review">${Q.ans.map((a,ai)=>`<li class="${a.pts===1?"ok":a.pts>0?"half":""}">
       <div class="rq"><span class="tagline">${kind[a.it.t]}</span>${esc(a.it.t==="oral"?"Decir en voz alta: “"+a.it.text+"”":a.it.t==="order"?"Ordenar: "+(a.it.es||""):a.it.t==="dict"?"Dictado":a.it.q)}</div>
       <div>Tu respuesta: <b>${esc(a.given||"—")}</b>${a.it.t==="oral"&&a.acc!=null&&a.given!=="(sin grabación)"?` · ${a.acc} % de palabras correctas`:""}${a.it.t==="write"||a.it.t==="talk"?` · ${a.acc} % (estimación automática)`:""}</div>
       ${(a.it.t==="write"||a.it.t==="talk")&&a.miss&&a.miss.length?`<div class="rx">Te faltó usar: ${a.miss.map(g=>esc(g.join(" / "))).join(" · ")}</div>`:""}
       ${a.it.t==="talk"&&a.it.model&&a.pts<1?`<div class="rx">Ejemplo de respuesta: “${esc(a.it.model)}”</div>`:""}${a.pts<1&&a.it.t!=="write"&&a.it.t!=="talk"?`<div>Correcta: <b>${esc(right(a))}</b></div>`:""}
       ${a.it.x&&a.pts<1?`<div class="rx">${esc(a.it.x)}</div>`:""}
-      ${(a.it.t==="listen"||a.it.t==="talk"&&a.it.say)&&a.pts<1?`<div class="rx">El audio decía: “${esc(a.it.say)}”</div>`:""}</li>`).join("")}</ul>
+      ${(a.it.t==="listen"||a.it.t==="talk"&&a.it.say)&&a.pts<1?`<div class="rx">El audio decía: “${esc(a.it.say)}”</div>`:""}${a.pts<1&&typeof NB_TYPES!=="undefined"&&NB_TYPES.includes(a.it.t)&&nbSentence(a.it)?`<button class="ibtn" data-why2="${ai}" style="margin:8px 0 0">🧠 ¿Por qué?</button>`:""}</li>`).join("")}</ul>
     <div class="ex-actions"><button class="btn dark" id="qAgain">Repetir</button>${Q.passed&&c.next?`<button class="btn sun" id="qNextB">${esc(c.next.label)}</button>`:`<button class="btn sun" id="qBack">${LVBACK!=null?"Volver al temario":"Volver a los niveles"}</button>`}</div>`;
   $("qAgain").onclick=c.again;
+  if($("qNb"))$("qNb").onclick=nbView;
+  body.querySelectorAll("[data-why2]").forEach(b=>b.onclick=()=>{const it=Q.ans[+b.dataset.why2].it;gramAsk(nbSentence(it),nbRight(it).split(/\s+/)[0])});
   body.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{const [u,k]=b.dataset.rep.split("-").map(Number);lessonView(Q.L,u,k)});
   if($("qNextB"))$("qNextB").onclick=c.next.go;
   if($("qBack"))$("qBack").onclick=()=>{if(LVBACK!=null)openLevel(LVBACK);else{closeExam();$("niveles").scrollIntoView({behavior:reduce?"auto":"smooth"})}};
@@ -2135,6 +2167,130 @@ function toolTab(tab){TP=TP||{from:"es",q:"",src:"",g:""};TP.tab=tab;$("tPanel")
     tb.querySelectorAll("input[name=vv]").forEach(r=>r.onchange=()=>{try{localStorage.setItem(VKEY,r.value)}catch(e){}});
     return}
 }
+/* ================= racha diaria, meta y medallas ================= */
+const GOALS=[5,10,15,20,30],FREEZE_MAX=2;
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dayBack=(n,from)=>{const d=from?new Date(from):new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const MEDALS=[
+  {id:"s3",ic:"🔥",t:"3 días seguidos",k:"streak",n:3},{id:"s7",ic:"🔥",t:"Una semana",k:"streak",n:7},{id:"s14",ic:"🔥",t:"Dos semanas",k:"streak",n:14},
+  {id:"s30",ic:"🏅",t:"Un mes",k:"streak",n:30},{id:"s60",ic:"🏅",t:"Dos meses",k:"streak",n:60},{id:"s100",ic:"🏆",t:"100 días",k:"streak",n:100},{id:"s365",ic:"👑",t:"Un año",k:"streak",n:365},
+  {id:"h1",ic:"⏱️",t:"1 hora de estudio",k:"min",n:60},{id:"h5",ic:"⏱️",t:"5 horas",k:"min",n:300},{id:"h10",ic:"⏱️",t:"10 horas",k:"min",n:600},{id:"h25",ic:"⌛",t:"25 horas",k:"min",n:1500},{id:"h50",ic:"⌛",t:"50 horas",k:"min",n:3000},{id:"h100",ic:"💎",t:"100 horas",k:"min",n:6000},
+  {id:"l1",ic:"📗",t:"Primera lección",k:"les",n:1},{id:"l10",ic:"📗",t:"10 lecciones",k:"les",n:10},{id:"l40",ic:"📚",t:"40 lecciones (un nivel)",k:"les",n:40},{id:"l100",ic:"📚",t:"100 lecciones",k:"les",n:100},{id:"l240",ic:"🎓",t:"Las 240 lecciones",k:"les",n:240}];
+function rGoal(st){return GOALS.includes(st&&st.goal)?st.goal:10}
+function rMet(st,k){return !!st&&((st.act&&(st.act[k]||0)>=rGoal(st)*60)||(st.frozen||[]).includes(k))}
+function rStreak(st){if(!st)return 0;let n=0,i=rMet(st,dkey(dayBack(0)))?0:1;while(i<4000&&rMet(st,dkey(dayBack(i)))){n++;i++}return n}
+function rTotalMin(st){return Math.floor(Object.values((st&&st.act)||{}).reduce((a,b)=>a+b,0)/60)}
+function rLessons(st){return Object.entries((st&&st.prog)||{}).filter(([k,p])=>p&&p.passed&&!/-q$|-final$/.test(k)).length}
+/* usa protectores para los días perdidos (como máximo los que tenga) */
+function rApplyFreeze(st){const miss=[];let i=1;while(i<=FREEZE_MAX+1&&!rMet(st,dkey(dayBack(i)))){miss.push(dkey(dayBack(i)));i++}
+  if(!miss.length||miss.length>(st.freeze||0)||!rMet(st,dkey(dayBack(i))))return false;
+  st.frozen=(st.frozen||[]).concat(miss);st.freeze-=miss.length;return true}
+/* revisa racha, protectores y medallas; devuelve las novedades para celebrar */
+function rCheck(st){const out=[];if(!st)return out;
+  if(rApplyFreeze(st))out.push({ic:"❄️",t:"Usamos un protector y tu racha sigue viva"});
+  const s=rStreak(st);st.best=Math.max(st.best||0,s);
+  const weeks=Math.floor(s/7);if(weeks>(st.freezeWk||0)){st.freezeWk=weeks;if((st.freeze||0)<FREEZE_MAX){st.freeze=(st.freeze||0)+1;out.push({ic:"❄️",t:"¡Ganaste un protector de racha!"})}}
+  if(s<7)st.freezeWk=Math.min(st.freezeWk||0,0);
+  const v={streak:st.best,min:rTotalMin(st),les:rLessons(st)};st.medals=st.medals||[];
+  MEDALS.forEach(m=>{if(!st.medals.includes(m.id)&&v[m.k]>=m.n){st.medals.push(m.id);out.push({ic:m.ic,t:"Nueva medalla: "+m.t})}});
+  return out}
+function rToast(items){items.forEach((x,i)=>setTimeout(()=>{const el=document.createElement("div");el.className="rtoast";el.setAttribute("role","status");el.innerHTML=`<span>${x.ic}</span><b>${esc(x.t)}</b>`;document.body.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add("on"));setTimeout(()=>{el.classList.remove("on");setTimeout(()=>el.remove(),400)},4200)},i*1400))}
+/* medir minutos de estudio activo: cuenta solo si la persona está estudiando y ha interactuado hace poco */
+let rLastAct=0,rAcc=0;
+["pointerdown","keydown","touchstart","wheel","scroll"].forEach(e=>addEventListener(e,()=>{rLastAct=Date.now()},{passive:true,capture:true}));
+function rStudying(){const panel=$("tPanel")&&!$("tPanel").hidden;return document.visibilityState==="visible"&&((OV&&OV!=="who")||panel)}
+function rBusy(){try{return speechSynthesis.speaking||(typeof R!=="undefined"&&R&&R.recOn)}catch(e){return false}}
+setInterval(()=>{if(!rStudying())return;if(Date.now()-rLastAct>90000&&!rBusy())return;rAcc+=10;if(rAcc<30)return;
+  const db=loadDB(),st=db.find(s=>s.id===S.student);if(!st){rAcc=0;return}
+  st.act=st.act||{};const k=dkey(new Date()),g=rGoal(st)*60,before=st.act[k]||0;st.act[k]=before+rAcc;rAcc=0;
+  /* guardar solo los últimos 400 días */
+  const ks=Object.keys(st.act).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(x=>delete st.act[x]);
+  const news=[];if(before<g&&st.act[k]>=g){const s0=rStreak(st);news.push({ic:"🔥",t:s0>1?`¡Meta del día cumplida! Llevas ${s0} días seguidos`:"¡Meta del día cumplida! Empezó tu racha"})}
+  news.push(...rCheck(st));saveDB(db);if(news.length){rToast(news);renderRacha();renderWho()}},10000);
+function renderRacha(){const box=$("rachaHome");if(!box)return;const db=loadDB(),st=db.find(s=>s.id===S.student);if(!st){box.innerHTML="";return}
+  const news=rCheck(st);saveDB(db);if(news.length)rToast(news);
+  const s=rStreak(st),g=rGoal(st),today=dkey(new Date()),sec=(st.act||{})[today]||0,min=Math.floor(sec/60),pct=Math.min(100,Math.round(sec/(g*60)*100)),met=rMet(st,today);
+  const days=[...Array(7)].map((_,i)=>{const d=dayBack(6-i),k=dkey(d),a=(st.act||{})[k]||0,fz=(st.frozen||[]).includes(k);
+    return{l:d.toLocaleDateString("es",{weekday:"short"}).replace(".","").slice(0,2),k,st:a>=g*60?"ok":fz?"fz":a>0?"half":"no",today:k===today}});
+  const msg=met?`¡Meta de hoy cumplida! Vuelve mañana para llegar a ${s+1} ${s+1===1?"día":"días"}.`
+    :s?`Te faltan ${Math.max(1,g-min)} min hoy para no perder tu racha de ${s} ${s===1?"día":"días"}.`
+    :`Estudia ${g} minutos hoy para empezar tu racha.`;
+  const earned=new Set(st.medals||[]);
+  box.innerHTML=`<div class="rbox${met?" met":s?" risk":""}">
+    <div class="rmain"><div class="rflame" aria-hidden="true">🔥</div><div><div class="rnum"><b>${s}</b> ${s===1?"día seguido":"días seguidos"}</div><div class="rmsg">${msg}</div></div></div>
+    <div class="rtoday"><div class="rbar" role="progressbar" aria-label="Minutos de estudio hoy" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${Math.min(min,g)}"><i style="width:${pct}%"></i></div>
+      <div class="rlab"><span>Hoy: <b>${min} de ${g} min</b></span><button class="pick" id="rGoalBtn">Cambiar meta</button></div>
+      <div class="rgoals" id="rGoals" hidden>${GOALS.map(x=>`<button data-g="${x}" class="${x===g?"on":""}">${x} min</button>`).join("")}</div></div>
+    <div class="rweek">${days.map(d=>`<div class="rday ${d.st}${d.today?" today":""}" title="${d.k}"><span>${d.st==="ok"?"🔥":d.st==="fz"?"❄️":d.st==="half"?"·":""}</span><small>${d.l}</small></div>`).join("")}</div>
+    <div class="rstats"><span>Mejor racha: <b>${st.best||0}</b></span><span>Protectores: <b>${"❄️".repeat(st.freeze||0)||"0"}</b></span><span>Tiempo total: <b>${rTotalMin(st)>=60?Math.floor(rTotalMin(st)/60)+" h "+rTotalMin(st)%60+" min":rTotalMin(st)+" min"}</b></span><button class="pick" id="rMedBtn">Medallas ${earned.size}/${MEDALS.length}</button></div>
+    <div class="rmedals" id="rMedals" hidden>${MEDALS.map(m=>`<div class="rmed${earned.has(m.id)?" on":""}" title="${esc(m.t)}"><span>${m.ic}</span><small>${esc(m.t)}</small></div>`).join("")}
+      <p class="tnote">❄️ Cada 7 días seguidos ganas un protector (máximo ${FREEZE_MAX}). Si un día no alcanzas a estudiar, se usa solo y tu racha no se pierde. Solo cuenta el tiempo en que estás estudiando de verdad: lecciones, prácticas, lecturas, repaso, diccionario y gramática.</p></div>
+  </div>`;
+  $("rGoalBtn").onclick=()=>{$("rGoals").hidden=!$("rGoals").hidden};
+  $("rMedBtn").onclick=()=>{$("rMedals").hidden=!$("rMedals").hidden};
+  box.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const db=loadDB(),st=db.find(s=>s.id===S.student);if(!st)return;st.goal=+b.dataset.g;saveDB(db);renderRacha();renderWho()})}
+
+/* ================= cuaderno de errores ================= */
+const NB_DAYS=[1,3,7,14],NB_TYPES=["mc","fill","order","listen","dict"],NB_MAX=600;
+const nbKeep=it=>{const o={};["t","q","o","a","ans","words","es","say","x","topic"].forEach(k=>{if(it[k]!=null)o[k]=it[k]});return o};
+function nbRight(it){return it.t==="order"?it.words.join(" "):it.t==="dict"?it.say:it.t==="fill"?it.ans[0]:it.o?it.o[it.a]:""}
+/* frase completa y correcta, para explicarla con el buscador de gramática */
+function nbSentence(it){if(it.t==="order")return it.words.join(" ");if(it.t==="dict")return it.say;if(it.t==="listen")return it.say||"";
+  const r=nbRight(it);return it.q&&it.q.includes("___")?it.q.replace(/_{3,}/,r):r}
+function nbSaveFromSet(){const c=Q.cfg;if(!c||c.noNotebook)return 0;const db=loadDB(),st=db.find(s=>s.id===S.student);if(!st)return 0;
+  st.errs=st.errs||{};let n=0;
+  Q.ans.forEach(a=>{if(!NB_TYPES.includes(a.it.t))return;const id=itemId(a.it),e=st.errs[id];
+    if(a.pts<1){st.errs[id]={it:nbKeep(a.it),L:Q.L,src:c.title,given:a.given||"",n:(e?e.n:0)+1,b:0,due:day0()+DAYMS,added:e?e.added:Date.now(),last:Date.now(),ok:false};n++}
+    else if(e&&!e.ok){e.b=Math.min(e.b+1,NB_DAYS.length);e.due=day0()+(NB_DAYS[e.b]||30)*DAYMS;if(e.b>=NB_DAYS.length)e.ok=true}});
+  const ks=Object.keys(st.errs);if(ks.length>NB_MAX)ks.sort((x,y)=>(st.errs[x].ok-st.errs[y].ok)||st.errs[x].last-st.errs[y].last).slice(0,ks.length-NB_MAX).forEach(k=>delete st.errs[k]);
+  saveDB(db);return n}
+function nbAll(st){return Object.entries((st||curStudent()||{}).errs||{}).map(([id,e])=>({id,...e}))}
+function nbDue(st){return nbAll(st).filter(e=>!e.ok&&e.due<=Date.now()&&unlocked(e.L))}
+function nbReview(){const due=shuffle(nbDue()).slice(0,15);if(!due.length){nbView();return}
+  const items=due.map(e=>({...e.it,_nb:e.id}));LVBACK=null;
+  runSet({L:Math.min(...due.map(e=>e.L)),title:`Repaso de errores · ${items.length} ${items.length===1?"pregunta":"preguntas"}`,items,pass:PASS,noNotebook:true,again:nbReview,
+    passMsg:"¡Bien! Los que acertaste vuelven en unos días; al acertarlos 4 veces seguidas salen del cuaderno.",
+    failMsg:"Los que volviste a fallar vuelven mañana. Lee la explicación y toca «¿Por qué?» para entenderlos.",
+    next:{label:"Ver mi cuaderno",go:nbView},
+    save:()=>{const db=loadDB(),st=db.find(s=>s.id===S.student);if(!st||!st.errs)return;
+      Q.ans.forEach(a=>{const e=st.errs[a.it._nb];if(!e)return;e.last=Date.now();
+        if(a.pts>=1){e.b=Math.min(e.b+1,NB_DAYS.length);e.due=day0()+(NB_DAYS[e.b]||30)*DAYMS;if(e.b>=NB_DAYS.length)e.ok=true}
+        else{e.b=0;e.n++;e.given=a.given||"";e.due=day0()+DAYMS}});saveDB(db)}})}
+function renderNotebook(){const box=$("nbHome");if(!box)return;const st=curStudent();if(!st){box.innerHTML="";return}
+  const all=nbAll(st),open=all.filter(e=>!e.ok),due=nbDue(st).length,done=all.length-open.length;
+  if(!all.length){box.innerHTML=`<div class="srsbox nb"><div><b>📒 Cuaderno de errores</b><span>Cuando falles una pregunta en las prácticas o quizzes, se guarda aquí con su explicación y te la vuelvo a preguntar en unos días hasta que la domines.</span></div></div>`;return}
+  box.innerHTML=`<div class="srsbox nb ${due?"due":""}"><div><b>📒 ${due?`Tienes ${due} ${due===1?"error":"errores"} para repasar hoy`:"Cuaderno de errores al día ✓"}</b>
+    <span>${open.length} por dominar · ${done} ya ${done===1?"dominado":"dominados"}</span></div>
+    <div class="nbbtns"><button class="btn dark" id="nbSee">Ver cuaderno</button>${due?`<button class="btn sun" id="nbGo">Repasar · ${Math.min(due,15)}</button>`:""}</div></div>`;
+  $("nbSee").onclick=nbView;if($("nbGo"))$("nbGo").onclick=nbReview}
+let NBF="todos";
+function nbView(){OV="level";LVBACK=null;stopReader&&stopReader();exam.hidden=false;document.body.style.overflow="hidden";renderCloseBtn(false);body.style.maxWidth="900px";exam.scrollTop=0;
+  $("exSteps").innerHTML=`<span class="on">Cuaderno de errores</span>`;
+  const st=curStudent(),all=nbAll(st).sort((a,b)=>(a.ok-b.ok)||a.due-b.due),due=nbDue(st).length;
+  const lvls=[...new Set(all.map(e=>e.L))].sort();
+  const list=all.filter(e=>NBF==="todos"?!e.ok:NBF==="dominados"?e.ok:(!e.ok&&e.L===+NBF));
+  const when=e=>{const d=Math.round((e.due-day0())/DAYMS);return e.ok?"Dominado ✓":d<=0?"Para repasar hoy":d===1?"Vuelve mañana":`Vuelve en ${d} días`};
+  const kind={mc:"Escrito",fill:"Completar",order:"Ordenar",listen:"Escucha",dict:"Dictado"};
+  body.innerHTML=`<h2>📒 Tu cuaderno de errores</h2><p class="lead">Aquí queda todo lo que has fallado, con la respuesta correcta y la explicación. Te lo vuelvo a preguntar a los 1, 3, 7 y 14 días; cuando lo aciertas 4 veces seguidas, pasa a «dominados».</p>
+    <div class="ex-actions" style="justify-content:flex-start;margin:0 0 18px">${due?`<button class="btn sun" id="nbGo2">Repasar ${Math.min(due,15)} ahora</button>`:`<span class="note">No tienes errores pendientes para hoy. ¡Bien!</span>`}</div>
+    <div class="chips" style="margin-bottom:16px">${["todos",...lvls.map(String),"dominados"].map(f=>`<button class="chip ${NBF===f?"on":""}" data-f="${f}">${f==="todos"?"Por dominar":f==="dominados"?"Dominados":LV[+f].k}</button>`).join("")}</div>
+    ${list.length?`<ul class="review nblist">${list.map((e,i)=>`<li class="${e.ok?"ok":""}">
+      <div class="rq"><span class="tagline">${kind[e.it.t]||""} · ${LV[e.L].k}</span>${esc(e.it.t==="order"?"Ordenar: "+(e.it.es||""):e.it.t==="dict"?"Dictado":e.it.q||"")}</div>
+      <div>Respondiste: <s>${esc(e.given||"—")}</s></div><div>Correcta: <b>${esc(nbRight(e.it))}</b></div>
+      ${e.it.x?`<div class="rx">${esc(e.it.x)}</div>`:""}${e.it.t==="listen"&&e.it.say?`<div class="rx">El audio decía: “${esc(e.it.say)}”</div>`:""}
+      <div class="nbmeta"><span>${when(e)}</span><span>Fallado ${e.n} ${e.n===1?"vez":"veces"}</span><span>${esc(e.src||"")}</span>
+        <span class="nbact">${nbSentence(e.it)?`<button class="ibtn" data-why="${i}">🧠 ¿Por qué?</button>`:""}${e.ok?"":`<button class="ibtn" data-ok="${i}">Ya lo entendí ✓</button>`}<button class="ibtn" data-del="${i}" aria-label="Borrar del cuaderno">🗑</button></span></div></li>`).join("")}</ul>`
+      :`<p class="note">${NBF==="dominados"?"Todavía no has dominado ningún error. Repasa y lo verás aquí.":all.length?"Nada pendiente en esta sección. 🎉":"Tu cuaderno está vacío. Cuando falles algo en una práctica o quiz aparecerá aquí."}</p>`}
+    <div class="ex-actions"><button class="btn dark" id="nbBack">Volver al inicio</button></div>`;
+  if($("nbGo2"))$("nbGo2").onclick=nbReview;
+  $("nbBack").onclick=()=>{closeExam();renderNotebook()};
+  body.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{NBF=b.dataset.f;nbView()});
+  const upd=(i,fn)=>{const db=loadDB(),s=db.find(x=>x.id===S.student);if(!s||!s.errs)return;fn(s.errs,list[i].id);saveDB(db);nbView()};
+  body.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>upd(+b.dataset.ok,(E,id)=>{E[id].ok=true;E[id].b=NB_DAYS.length}));
+  body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("¿Borrar este error del cuaderno?"))upd(+b.dataset.del,(E,id)=>{delete E[id]})});
+  body.querySelectorAll("[data-why]").forEach(b=>b.onclick=()=>{const e=list[+b.dataset.why];gramAsk(nbSentence(e.it),nbRight(e.it).split(/\s+/)[0])})}
+
 /* ================= buscador de gramática ================= */
 const GRAM_EX=["I want to buy a new car.","I went to the store to buy milk.","She doesn't like coffee.","I have lived here for five years.","If I had money, I would travel.","I'm used to working late.","He told me to wait."];
 function lessonById(id){const S=window.SYLLABUS||{};for(let L=0;L<6;L++){const sy=S[L];if(!sy)continue;for(let u=0;u<sy.units.length;u++){const k=sy.units[u].lessons.findIndex(l=>l.id===id);if(k>=0)return{L,u,k,les:sy.units[u].lessons[k]}}}return null}
