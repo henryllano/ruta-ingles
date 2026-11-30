@@ -739,16 +739,16 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
   <div class="ex-body gut" id="exBody"></div>
 </div>
 
-<script src="practice-extra.js?v=1796064883"></script>
-<script src="vocab-extra.js?v=1796064883"></script>
-<script src="vocab.js?v=1796064883"></script>
-<script src="readings.js?v=1796064883"></script>
-<script src="explain.js?v=1796064883"></script>
-<script src="pron.js?v=1796064883"></script>
-<script src="dict.js?v=1796064883"></script>
-<script src="lessons.js?v=1796064883"></script>
-<script src="practica.js?v=1796064883"></script>
-<script src="grammar.js?v=1796064883"></script>
+<script src="practice-extra.js?v=1796065483"></script>
+<script src="vocab-extra.js?v=1796065483"></script>
+<script src="vocab.js?v=1796065483"></script>
+<script src="readings.js?v=1796065483"></script>
+<script src="explain.js?v=1796065483"></script>
+<script src="pron.js?v=1796065483"></script>
+<script src="dict.js?v=1796065483"></script>
+<script src="lessons.js?v=1796065483"></script>
+<script src="practica.js?v=1796065483"></script>
+<script src="grammar.js?v=1796065483"></script>
 <script>
 const LV=[
   {k:"A1",name:"Principiante",lo:90,hi:100,can:"Te presentas y entiendes frases muy básicas.",bg:"#FFE7A3",w:["Hello!","Hi :)"]},
@@ -1756,22 +1756,50 @@ function playReading(){
   if(!("speechSynthesis" in window)){$("rOut").innerHTML=`<div class="warn">Este navegador no tiene voz en inglés. Usa Google Chrome.</div>`;return}
   stopReadAloud(false);R.playing=true;$("rPlay").textContent="❚❚ Pausar";stopSpeak();speakSent();
 }
+/* lectura en cola: cuando una oración empieza a sonar, la siguiente ya queda en la fila de la voz,
+   así no hay silencio entre oraciones; un vigilante sigue adelante si la voz no avisa que terminó */
 function speakSent(){
   if(!R||!R.playing)return;
-  if(R.si>=R.sents.length){R.si=0;R.playing=false;hl(null);if($("rPlay"))$("rPlay").textContent="▶ Escuchar otra vez";return}
-  const se=R.sents[R.si],u=new SpeechSynthesisUtterance(se.t);u.lang="en-US";u.rate=R.rate;
-  useVoice(u);
-  clearInterval(R.timer);
+  if(!R.chunks)R.chunks=rdChunks(R.sents,R.r.text);
+  if(R.si>=R.chunks.length){rdFinish();return}
+  stopSpeak();clearInterval(R.timer);clearInterval(R.watch);
+  const gen=R.gen=(R.gen||0)+1;R.queued={};R.retry={};R.busy=false;R.lastEvt=Date.now();R.cur=R.si-1;
+  setTimeout(()=>{if(!R||R.gen!==gen||!R.playing)return;rdQueue(R.si,gen);
+    R.watch=setInterval(()=>{if(!R||R.gen!==gen||!R.playing){clearInterval(R&&R.watch);return}
+      let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}
+      if(busy){R.busy=true;return}if(Date.now()-R.lastEvt<1000)return;
+      /* la voz quedó en silencio sin avisar: seguir con la oración que viene */
+      /* si la voz sí habló (aunque sin avisar) se sigue con la próxima; si descartó la frase, se reintenta una vez */
+      let nx=R.cur>=R.si?R.cur+1:R.si;
+      if(nx===R.si&&(R.busy||(R.retry[nx]=(R.retry[nx]||0)+1)>1))nx++;R.busy=false;
+      R.lastEvt=Date.now();
+      if(nx>=R.chunks.length){rdFinish();return}
+      R.si=nx;R.queued={};rdQueue(nx,gen)},400)},80);
+}
+function rdFinish(){if(!R)return;clearInterval(R.timer);clearInterval(R.watch);R.gen=(R.gen||0)+1;R.si=0;R.playing=false;hl(null);if($("rPlay"))$("rPlay").textContent="▶ Escuchar otra vez"}
+function rdQueue(i,gen){
+  if(!R||R.gen!==gen||!R.playing||i>=R.chunks.length||R.queued[i])return;R.queued[i]=true;
+  const se=R.chunks[i],u=new SpeechSynthesisUtterance(se.t);u.lang="en-US";u.rate=R.rate;useVoice(u);
   const inSent=R.toks.map((t,k)=>({t,k})).filter(x=>x.t.s>=se.s&&x.t.s<se.s+se.t.length);
   /* cada palabra con su puntuación, para estimar pausas */
   const words=inSent.map(({t},j)=>{const nx=j+1<inSent.length?inSent[j+1].t.s:se.s+se.t.length;return t.w+((R.r.text.slice(t.e,nx).match(/[,.;:!?\u2014]/)||[""])[0])});
-  const K=karaoke(u,words);let last=-1;
-  R.timer=setInterval(()=>{if(!R||!R.playing||K.real)return;const j=K.idx();if(j>=0&&j!==last&&inSent[j]){last=j;hl(inSent[j].k)}},60);
-  u.onboundary=e=>{if(e.name&&e.name!=="word")return;hl(tokAt(se.s+e.charIndex))};
-  const onDone=()=>{clearInterval(R.timer);if(!R||!R.playing)return;R.si++;speakSent()};
-  speakU(u,onDone);
+  const K=karaoke(u,words);
+  const live=()=>R&&R.gen===gen&&R.playing;
+  u.addEventListener("start",()=>{if(!live())return;R.lastEvt=Date.now();R.busy=false;R.cur=i;R.si=i;let last=-1;clearInterval(R.timer);
+    R.timer=setInterval(()=>{if(!R||!R.playing||K.real||R.cur!==i)return;const j=K.idx();if(j>=0&&j!==last&&inSent[j]){last=j;hl(inSent[j].k)}},60);
+    rdQueue(i+1,gen)});
+  u.addEventListener("boundary",e=>{if(!live()||R.cur!==i)return;R.lastEvt=Date.now();if(e.name&&e.name!=="word")return;hl(tokAt(se.s+e.charIndex))});
+  const ended=()=>{if(!live())return;R.lastEvt=Date.now();
+    if(i>=R.chunks.length-1){rdFinish();return}
+    if(!R.queued[i+1]){R.si=i+1;rdQueue(i+1,gen)}};
+  u.addEventListener("end",ended);u.addEventListener("error",ended);
+  try{speechSynthesis.speak(u)}catch(e){ended()}
 }
-function pauseReading(){if(!R)return;R.playing=false;clearInterval(R.timer);stopSpeak();if($("rPlay"))$("rPlay").textContent="▶ Continuar"}
+/* junta oraciones cortas seguidas (hasta ~160 caracteres) en un solo audio: menos arranques de la voz, menos silencios */
+function rdChunks(sents,text){const out=[];let cur=null;
+  sents.forEach(x=>{const end=x.s+x.t.length;if(cur&&(end-cur.s)<=160&&!/[:;]\s*$/.test(text.slice(cur.s,cur.e))){cur.e=end}else{if(cur)out.push(cur);cur={s:x.s,e:end}}});
+  if(cur)out.push(cur);return out.map(c=>({s:c.s,t:text.slice(c.s,c.e)}))}
+function pauseReading(){if(!R)return;R.playing=false;R.gen=(R.gen||0)+1;clearInterval(R.timer);clearInterval(R.watch);stopSpeak();if($("rPlay"))$("rPlay").textContent="▶ Continuar"}
 function stopReader(){if(!R)return;pauseReading();stopReadAloud(false);const s=document.querySelector(".wsheet");if(s)s.remove();R=null}
 
 function wordSheet(k){
