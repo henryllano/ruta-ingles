@@ -507,6 +507,15 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 .certform{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 20px}.certform label{width:100%}
 .certform input{flex:1;min-width:220px;padding:13px 14px;border:2px solid var(--line);border-radius:8px;font:17px inherit;font-family:inherit;background:var(--bg);color:var(--ink)}.certform input:focus{outline:none;border-color:var(--sun)}
 .certimg{width:100%;height:auto;border-radius:8px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);margin:6px 0 16px;display:block}
+.plbox{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:28px;background:var(--soft)}
+.plbox h3{margin:0 0 6px;font-size:20px}.plbox .chip[aria-pressed=true]{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.plhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.plstat{font-weight:700;font-size:15px}.plstat.ok{color:var(--ok)}.plstat.late{color:var(--coral)}
+.pltoday{margin-top:14px}.pltoday ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.plstep{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;width:100%;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--sun)}
+.plstep:hover{border-color:var(--sun)}.plstep:focus-visible{outline:3px solid var(--sky)}.plstep span{font-size:12px;font-weight:800;color:var(--coral);letter-spacing:.05em}.plstep small{color:var(--mute)}
+.plgoal{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.plgoal div{padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid}
+.plgoal div.tgt{border-color:var(--sun);background:color-mix(in srgb,#FFB800 14%,var(--bg))}.plgoal span{font-size:12px;font-weight:800;color:var(--mute)}.plgoal b{}
 /* herramientas flotantes: diccionario, traductor y voz */
 .fab{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--navy);color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(24,32,58,.55)}
 .fab:hover{background:#26305a}.fab svg{width:20px;height:20px}
@@ -624,6 +633,7 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
       <div class="eyebrow">Tu plan</div>
       <h2>¿Cuándo llegas a tu meta?</h2>
     </div>
+    <div id="planMe"></div>
     <div class="planbox">
       <div>
         <div class="fromline"><span>Horas <span id="fromLbl">desde cero</span> hasta <span id="tgtLbl">B2</span></span><button class="fromchip" id="fromReset" hidden>Calcular desde cero</button></div>
@@ -806,7 +816,7 @@ function tween(el,to,suffix="",dec=0){
     el.innerHTML=(from+(to-from)*e).toFixed(dec)+suffix;if(p<1)requestAnimationFrame(f)})(t0);
 }
 
-function render(){if(typeof renderSrs==="function")renderSrs();if(typeof renderRacha==="function")renderRacha();if(typeof renderNotebook==="function")renderNotebook();
+function render(){if(typeof renderSrs==="function")renderSrs();if(typeof renderRacha==="function")renderRacha();if(typeof renderNotebook==="function")renderNotebook();if(typeof renderPlanMe==="function")renderPlanMe();
   const k=LV[S.target].k,total=Math.max(0,Math.round(hrs(LV[S.target])-hoursAt(S.startPts)));
   const from=S.startPts?`desde ${lvOf(S.startPts).k} · ${lvOf(S.startPts).pct} %`:"desde cero";
   $("fromLbl").textContent=from;$("sFrom").textContent="Partiendo "+from;$("fromReset").hidden=!S.startPts;
@@ -996,7 +1006,7 @@ const exam=$("exam"),body=$("exBody");
 function newExam(){X={step:0,name:"",email:"",idx:0,sel:null,plays:0,ans:{listen:[],written:[]},essay:"",sp:[],spSkip:false,spErr:null,result:null}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-exam]")){newExam();const st=curStudent();if(st){X.name=st.name;X.email=st.email||"";X.step=1;X.forced=mustPlace()}
   OV="exam";exam.hidden=false;document.body.style.overflow="hidden";renderCloseBtn(false);exRender()}});
-function closeExam(){OV=null;if(typeof stopScene==="function")stopScene();LVBACK=null;if(typeof stopReader==="function")stopReader();body.style.maxWidth="";stopRec();stopSpeak();exam.hidden=true;document.body.style.overflow="";renderCloseBtn();if(typeof renderRacha==="function"){renderRacha();renderSrs();renderNotebook()}}
+function closeExam(){OV=null;if(typeof stopScene==="function")stopScene();LVBACK=null;if(typeof stopReader==="function")stopReader();body.style.maxWidth="";stopRec();stopSpeak();exam.hidden=true;document.body.style.overflow="";renderCloseBtn();if(typeof renderRacha==="function"){renderRacha();renderSrs();renderNotebook();renderPlanMe()}}
 function renderCloseBtn(confirm){if(OV==="who"&&!curStudent()){$("exCloseWrap").innerHTML="";return}if(OV==="exam"&&X&&X.forced&&X.step<5){$("exCloseWrap").innerHTML=`<button class="ex-close" id="exOut">Cerrar sesión</button>`;$("exOut").onclick=()=>{stopRec();stopSpeak();logout()};return}$("exCloseWrap").innerHTML=confirm?`<div class="ex-confirm">¿Salir? Se pierde el progreso. <button id="exYes">Salir</button><button class="no" id="exNo">Seguir</button></div>`:`<button class="ex-close" id="exClose">Salir ✕</button>`;
   if(confirm){$("exYes").onclick=closeExam;$("exNo").onclick=()=>renderCloseBtn(false)}else $("exClose").onclick=()=>needConfirm()?renderCloseBtn(true):closeExam()}
 let OV=null;
@@ -2371,6 +2381,60 @@ function certView(L){const c0=certData(L);if(!c0){openLevel(L);return}
       if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:`Certificado ${LV[L].k}`,text:`¡Aprobé el nivel ${LV[L].k} de inglés! 🎓`});else await navigator.share({title:`Certificado ${LV[L].k}`,text:`¡Aprobé el nivel ${LV[L].k} de inglés! 🎓`})}catch(e){}}};
   $("cMake").onclick=make;$("cName").onkeydown=e=>{if(e.key==="Enter")make()};
   if(guess)make();else $("cName").focus()}
+
+/* ================= plan de estudio personalizado ================= */
+const PL_DAYS=["Do","Lu","Ma","Mi","Ju","Vi","Sá"],PL_MIN=[20,30,45,60,90];
+function plLesMin(les){const voc=lesVocab(les),prac=[...les.practice,...(les.more||[])];return(voc.length?12:4)+8+(les.dialogue?12:0)+(les.reading!=null?8:0)+Math.max(6,Math.round(prac.length*1.1))}
+function plStepMin(L,s){return s.type==="lesson"?plLesMin(SYL(L).units[s.u].lessons[s.k]):s.type==="uquiz"?20:60}
+function plStartL(){const st=curStudent(),pl=placedOf(st);let L=pl!=null?Math.min(pl,5):0;while(L<5&&isDone(finKey(L)))L++;return L}
+function plPending(target){const out=[];for(let L=plStartL();L<=target;L++)sylSteps(L).forEach(s=>{if(!isDone(s.key))out.push({...s,L,min:plStepMin(L,s)})});return out}
+/* reparte los pasos en las sesiones de estudio desde hoy */
+function plSchedule(p){const steps=plPending(p.target),sess=[];let i=0,carry=0,d=new Date();d.setHours(12,0,0,0);let guard=0;
+  while(i<steps.length&&guard++<3000){if(p.days.includes(d.getDay())){let cap=p.min;const today=[];
+      while(i<steps.length&&cap>0){const need=steps[i].min-carry;if(need<=cap+5){cap-=need;carry=0;today.push({...steps[i],end:true});steps[i].date=new Date(d);i++}else{carry+=cap;today.push({...steps[i],end:false});cap=0}}
+      sess.push({date:new Date(d),steps:today})}
+    d.setDate(d.getDate()+1)}
+  const finish={};steps.forEach(s=>{if(s.type==="final")finish[s.L]=s.date});return{steps,sess,finish,end:steps.length?steps[steps.length-1].date:null}}
+function plDoneCount(){let n=0;for(let L=0;L<6;L++)sylSteps(L).forEach(s=>{if(isDone(s.key))n++});return n}
+function plStatus(p){/* pasos que el plan esperaba hasta ayer vs. los hechos */
+  const per=Math.max(1,p.avg||45),d=new Date(p.start);d.setHours(12,0,0,0);const today=new Date();today.setHours(0,0,0,0);let exp=0;
+  while(d<today){if(p.days.includes(d.getDay()))exp+=p.min/per;d.setDate(d.getDate()+1)}
+  return Math.round(plDoneCount()-p.done0-exp)}
+const fmtD=d=>d?d.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"}):"";
+const fmtM=d=>{if(!d)return"";const t=d.toLocaleDateString("es-CO",{month:"long",year:"numeric"});return t.charAt(0).toUpperCase()+t.slice(1)};
+function renderPlanMe(){const box=$("planMe");if(!box)return;const st=curStudent();if(!st){box.innerHTML="";return}
+  const p=st.plan;
+  if(!p||st._planEdit){const cur=p||{days:[1,2,3,4,5],min:45,target:Math.max(S.target,plStartL())};
+    box.innerHTML=`<div class="plbox"><h3>📅 Arma tu plan de estudio</h3><p class="note" style="margin:0 0 14px">Dime cuándo puedes estudiar y te digo qué lección toca cada día y en qué fecha llegas a tu meta.</p>
+      <div class="ctl"><span class="lbl">¿Qué días estudias?</span><div class="chips" id="plDays">${[1,2,3,4,5,6,0].map(d=>`<button class="chip" data-d="${d}" aria-pressed="${cur.days.includes(d)}">${PL_DAYS[d]}</button>`).join("")}</div></div>
+      <div class="ctl"><span class="lbl">¿Cuánto tiempo por sesión?</span><div class="chips" id="plMin">${PL_MIN.map(m=>`<button class="chip" data-m="${m}" aria-pressed="${cur.min===m}">${m} min</button>`).join("")}</div></div>
+      <div class="ctl"><span class="lbl">¿Hasta qué nivel quieres llegar?</span><div class="chips" id="plTgt">${LV.map((l,i)=>i<plStartL()?"":`<button class="chip" data-t="${i}" aria-pressed="${cur.target===i}">${l.k}</button>`).join("")}</div></div>
+      <div class="ex-actions" style="justify-content:flex-start;gap:10px"><button class="btn sun" id="plSave">${p?"Guardar cambios":"Crear mi plan"}</button>${p?`<button class="btn dark" id="plCancel">Cancelar</button>`:""}<span class="note" id="plPrev"></span></div></div>`;
+    const sel={days:[...cur.days],min:cur.min,target:cur.target};
+    const prev=()=>{if(!sel.days.length){$("plPrev").textContent="Elige al menos un día.";return}const r=plSchedule(sel);$("plPrev").textContent=r.end?`Llegarías a ${LV[sel.target].k} en ${fmtM(r.end)}.`:"Ya terminaste ese nivel."};
+    box.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=+b.dataset.d,i=sel.days.indexOf(d);i<0?sel.days.push(d):sel.days.splice(i,1);b.setAttribute("aria-pressed",i<0);prev()});
+    box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{sel.min=+b.dataset.m;box.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));prev()});
+    box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{sel.target=+b.dataset.t;box.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));prev()});
+    $("plSave").onclick=()=>{if(!sel.days.length)return prev();const db=loadDB(),s=db.find(x=>x.id===S.student);if(!s)return;
+      const pend=plPending(sel.target),avg=pend.length?pend.reduce((a,x)=>a+x.min,0)/pend.length:45;
+      s.plan={...sel,start:Date.now(),done0:plDoneCount(),avg};delete s._planEdit;saveDB(db);renderPlanMe()};
+    if($("plCancel"))$("plCancel").onclick=()=>{const db=loadDB(),s=db.find(x=>x.id===S.student);delete s._planEdit;saveDB(db);renderPlanMe()};
+    prev();return}
+  const r=plSchedule(p),now=new Date(),isToday=d=>d.toDateString()===now.toDateString();
+  const first=r.sess[0],todaySess=first&&isToday(first.date)?first:null,stat=plStatus(p);
+  const stepLine=s=>`<li><button class="plstep" data-lv="${s.L}" data-key="${esc(s.key)}"><span>${s.type==="lesson"?`${LV[s.L].k} · Día ${s.day}`:s.type==="uquiz"?`${LV[s.L].k} · Quiz`:`${LV[s.L].k} · Final`}</span><b>${esc(s.title)}</b><small>≈ ${s.min} min${s.end?"":" · empiézala hoy y termínala la próxima sesión"}</small></button></li>`;
+  const levels=Object.keys(r.finish).map(Number).sort((a,b)=>a-b);
+  box.innerHTML=`<div class="plbox">
+    <div class="plhead"><div><h3>📅 Tu plan: ${p.days.length===7?"todos los días":p.days.length===5&&!p.days.includes(0)&&!p.days.includes(6)?"de lunes a viernes":p.days.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>PL_DAYS[d]).join(", ")} · ${p.min} min</h3>
+      <div class="plstat ${stat>=0?"ok":"late"}">${!r.steps.length?"🎉 ¡Completaste tu meta!":stat>1?`🚀 Vas ${stat} pasos adelantado`:stat>=0?"✓ Vas al día con tu plan":`⏳ Vas ${-stat} ${-stat===1?"paso":"pasos"} atrasado: estudia un poco más o ajusta el plan`}</div></div>
+      <button class="pick" id="plEdit">Cambiar plan</button></div>
+    ${r.steps.length?`<div class="pltoday"><b>${todaySess?`Hoy te toca (${p.min} min):`:`Hoy es día libre. Próxima sesión: ${fmtD(first.date)}`}</b>
+      <ul>${(todaySess||first).steps.map(stepLine).join("")}</ul></div>
+    <div class="plgoal">${levels.map(L=>`<div class="${L===p.target?"tgt":""}"><span>${LV[L].k}</span><b>${fmtM(r.finish[L])}</b></div>`).join("")}</div>
+    <p class="note" style="margin:10px 0 0">Fechas estimadas con el tiempo aproximado de cada lección. Si estudias más, llegas antes; el plan se recalcula solo cada día.</p>`:""}
+  </div>`;
+  $("plEdit").onclick=()=>{const db=loadDB(),s=db.find(x=>x.id===S.student);s._planEdit=1;saveDB(db);renderPlanMe()};
+  box.querySelectorAll(".plstep").forEach(b=>b.onclick=()=>{const L=+b.dataset.lv,s=sylSteps(L).find(x=>x.key===b.dataset.key);openLevel(L);if(OV==="level"&&s)openStep(L,s)})}
 
 /* ================= buscador de gramática ================= */
 const GRAM_EX=["I want to buy a new car.","I went to the store to buy milk.","She doesn't like coffee.","I have lived here for five years.","If I had money, I would travel.","I'm used to working late.","He told me to wait."];
