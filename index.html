@@ -516,6 +516,25 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 .plstep:hover{border-color:var(--sun)}.plstep:focus-visible{outline:3px solid var(--sky)}.plstep span{font-size:12px;font-weight:800;color:var(--coral);letter-spacing:.05em}.plstep small{color:var(--mute)}
 .plgoal{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.plgoal div{padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid}
 .plgoal div.tgt{border-color:var(--sun);background:color-mix(in srgb,#FFB800 14%,var(--bg))}.plgoal span{font-size:12px;font-weight:800;color:var(--mute)}.plgoal b{}
+.pxlv .chip[aria-pressed=true],#shRate .chip[aria-pressed=true],.sitdg .chip[aria-pressed=true]{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.pxlv .chip:disabled{opacity:.4;cursor:not-allowed}
+.shhide{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;cursor:pointer}
+.shtext{font-family:var(--f-display);font-size:28px;line-height:1.45;margin:22px 0 14px;transition:filter .3s}.shtext.blur{filter:blur(9px);user-select:none}
+.shtext .shok{color:var(--ok)}.shtext .shmiss{color:var(--coral);text-decoration:underline wavy;text-underline-offset:5px}
+.shstate{min-height:52px;font-size:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.shscore{font-family:var(--f-display);font-size:30px}
+.shrec{color:var(--coral);font-weight:800;animation:rpulse 1s ease-in-out infinite}
+.mpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:10px}.mpgrid.sit{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.mpcard{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+.mpcard:hover{border-color:var(--sun)}.mpcard:focus-visible{outline:3px solid var(--sky)}.mpcard b{font-size:18px}.mpcard span{color:var(--mute);font-size:14px}.mpcard small{font-weight:700;font-size:12px;color:var(--mute)}
+.mpcard.done{border-color:var(--mint);background:color-mix(in srgb,#2DD4A0 10%,var(--soft))}.mpcard.done small::before{content:"✓ "}
+.mppairs{display:grid;gap:8px}.mppair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.mppair>span{color:var(--mute);font-size:13px;font-weight:700}
+.mpw{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:grid;gap:2px}
+.mpw:hover{border-color:var(--sun)}.mpw:focus-visible{outline:3px solid var(--sky)}.mpw b{font-size:17px}.mpw small{color:var(--mute);font-size:13px}
+.mpw.ok{border-color:var(--mint);background:color-mix(in srgb,#2DD4A0 12%,var(--bg))}.mpw.bad{border-color:var(--coral);background:color-mix(in srgb,#FF6B5A 9%,var(--bg))}
+.mpq{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--soft)}.mpopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.mpopts .opt{font-size:20px;justify-content:center}
+.mpfb{min-height:26px;margin-bottom:10px}
+.sitph{list-style:none;padding:0;margin:0;display:grid;gap:8px}.sitph li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.sitph div{display:grid;gap:2px}.sitph b{font-size:16px}.sitph span{color:var(--ink)}.sitph small{color:var(--mute)}
 /* herramientas flotantes: diccionario, traductor y voz */
 .fab{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--navy);color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(24,32,58,.55)}
 .fab:hover{background:#26305a}.fab svg{width:20px;height:20px}
@@ -574,7 +593,7 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 
 <nav class="main gut"><div class="in">
   <a class="logo" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 2 15l18 9 18-9z" fill="#FFB800"/><path d="M9 19v8c0 3 5 6 11 6s11-3 11-6v-8l-11 5.5z" fill="#1A2238"/><path d="M35 16v10" stroke="#FF6B5A" stroke-width="2.5" stroke-linecap="round"/></svg>RUTA A1</a>
-  <div class="links"><a href="#examen">Examen</a><a href="#niveles">Niveles</a><a href="#plan">Tu plan</a><a href="#resultados">Resultados</a><a href="#" id="navDict">Diccionario</a><a href="#" id="navGram">Gramática</a></div>
+  <div class="links"><a href="#examen">Examen</a><a href="#niveles">Niveles</a><a href="#practica">Práctica</a><a href="#plan">Tu plan</a><a href="#resultados">Resultados</a><a href="#" id="navDict">Diccionario</a><a href="#" id="navGram">Gramática</a></div>
   <button class="who" id="whoBtn"></button>
   <button class="menuBtn" id="menuBtn" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
@@ -626,6 +645,15 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
       <p>Entra a cada nivel para ver sus lecturas con audio, el vocabulario y el quiz de 10 preguntas (escrito, escucha y oral).</p>
     </div>
     <div class="cards" id="cards"></div>
+  </div></section>
+
+  <section class="block gut" id="practica"><div class="in">
+    <div class="head">
+      <div class="eyebrow">Práctica</div>
+      <h2>Entrena tu oído y tu pronunciación</h2>
+      <p>Ejercicios extra para cualquier momento: dictados, sonidos difíciles, repetir como un nativo y situaciones de la vida real.</p>
+    </div>
+    <div class="tiles" id="pxTiles"></div>
   </div></section>
 
   <section class="block gut" id="plan"><div class="in">
@@ -705,6 +733,7 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 <script src="pron.js?v=1795718743"></script>
 <script src="dict.js?v=1795718743"></script>
 <script src="lessons.js?v=1795718743"></script>
+<script src="practica.js?v=1"></script>
 <script src="grammar.js?v=1795718743"></script>
 <script>
 const LV=[
@@ -816,7 +845,7 @@ function tween(el,to,suffix="",dec=0){
     el.innerHTML=(from+(to-from)*e).toFixed(dec)+suffix;if(p<1)requestAnimationFrame(f)})(t0);
 }
 
-function render(){if(typeof renderSrs==="function")renderSrs();if(typeof renderRacha==="function")renderRacha();if(typeof renderNotebook==="function")renderNotebook();if(typeof renderPlanMe==="function")renderPlanMe();
+function render(){if(typeof renderSrs==="function")renderSrs();if(typeof renderRacha==="function")renderRacha();if(typeof renderNotebook==="function")renderNotebook();if(typeof renderPlanMe==="function")renderPlanMe();if(typeof renderPracticeHome==="function")renderPracticeHome();
   const k=LV[S.target].k,total=Math.max(0,Math.round(hrs(LV[S.target])-hoursAt(S.startPts)));
   const from=S.startPts?`desde ${lvOf(S.startPts).k} · ${lvOf(S.startPts).pct} %`:"desde cero";
   $("fromLbl").textContent=from;$("sFrom").textContent="Partiendo "+from;$("fromReset").hidden=!S.startPts;
@@ -2435,6 +2464,127 @@ function renderPlanMe(){const box=$("planMe");if(!box)return;const st=curStudent
   </div>`;
   $("plEdit").onclick=()=>{const db=loadDB(),s=db.find(x=>x.id===S.student);s._planEdit=1;saveDB(db);renderPlanMe()};
   box.querySelectorAll(".plstep").forEach(b=>b.onclick=()=>{const L=+b.dataset.lv,s=sylSteps(L).find(x=>x.key===b.dataset.key);openLevel(L);if(OV==="level"&&s)openStep(L,s)})}
+
+/* ================= sección Práctica: dictados, shadowing, pares mínimos y situaciones ================= */
+let PXL=null;
+function pxLevel(){if(PXL!=null&&unlocked(PXL))return PXL;let L=typeof plStartL==="function"?plStartL():0;while(L>0&&!unlocked(L))L--;return L}
+function pxOpen(title,back){OV="level";LVBACK=null;stopReader();stopDialog();stopSpeak();stopRec();exam.hidden=false;document.body.style.overflow="hidden";renderCloseBtn(false);body.style.maxWidth="920px";exam.scrollTop=0;
+  $("exSteps").innerHTML=`<button class="back" id="pxBack">← ${back?esc(back[0]):"Práctica"}</button><span class="on">${esc(title)}</span>`;
+  $("pxBack").onclick=()=>{stopSpeak();stopRec();stopDialog();back?back[1]():pxHub()}}
+function pxLvChips(cb){return `<div class="chips pxlv">${LV.map((l,i)=>`<button class="chip" data-pl="${i}" aria-pressed="${i===pxLevel()}" ${unlocked(i)?"":"disabled"}>${l.k}</button>`).join("")}</div>`}
+function pxBindLv(cb){body.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{PXL=+b.dataset.pl;cb()})}
+function pxSay(t,rate,done){stopSpeak();try{const u=useVoice(new SpeechSynthesisUtterance(t));u.rate=rate||.92;speakU(u,done)}catch(e){done&&done()}}
+function pxListen(ms,cb){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){cb(null,"unsupported");return null}
+  stopRec();let alts=[],err=null;const r=new SR();r.lang="en-US";r.interimResults=false;r.continuous=false;r.maxAlternatives=5;
+  r.onresult=e=>{for(let i=0;i<e.results.length;i++)for(let j=0;j<e.results[i].length;j++)alts.push(e.results[i][j].transcript)};
+  r.onerror=e=>{err=e.error};r.onend=()=>{if(rec===r)rec=null;clearTimeout(recTimer);cb(alts,err)};
+  try{r.start();rec=r;recTimer=setTimeout(stopRec,ms)}catch(e){cb(null,"not-allowed");return null}return r}
+const pxMicMsg=e=>e==="unsupported"?"Tu navegador no reconoce la voz. Usa Chrome o Edge.":e==="not-allowed"?"El micrófono está bloqueado. Permite el micrófono en la barra de direcciones.":"No te escuché. Habla un poco más fuerte y cerca del micrófono.";
+function renderPracticeHome(){const box=$("pxTiles");if(!box)return;const st=curStudent(),p=k=>{const g=st&&st.prog&&st.prog[k];return g?g.best:null};
+  const mpDone=(window.MINPAIRS||[]).filter(m=>(p("mp-"+m.id)||0)>=80).length,sitDone=(window.SITUATIONS||[]).filter(s=>(p("sit-"+s.id)||0)>=PASS).length;
+  box.innerHTML=`<button class="tile" style="background:#C9E6FF" data-px="dict"><b>🎧 Dictados</b><span>Escucha frases de las lecturas de tu nivel y escríbelas. Entrena el oído y la ortografía.</span><small>10 frases por ronda</small></button>
+    <button class="tile" style="background:#FFE7A3" data-px="mp"><b>👂 Pares mínimos</b><span>Sheep o ship, work o walk, berry o very: los sonidos que más les cuestan a los hispanohablantes.</span><small>${mpDone} de ${(window.MINPAIRS||[]).length} sonidos dominados</small></button>
+    <button class="tile" style="background:#CFF5E6" data-px="sh"><b>🗣️ Shadowing</b><span>Escucha una frase y repítela enseguida, con el mismo ritmo y entonación. Te digo qué palabras faltaron.</span><small>8 frases por ronda</small></button>
+    <button class="tile" style="background:#FFD3CC" data-px="sit"><b>✈️ Situaciones reales</b><span>Viajes, entrevista de trabajo, call center y médico: frases clave, conversaciones y role-play.</span><small>${sitDone} de ${(window.SITUATIONS||[]).length} módulos aprobados</small></button>`;
+  box.querySelectorAll("[data-px]").forEach(b=>b.onclick=()=>({dict:pxDictHub,mp:pxMpHub,sh:pxShHub,sit:pxSitHub})[b.dataset.px]())}
+function pxHub(){closeExam();const s=$("practica");if(s)s.scrollIntoView({behavior:"auto"})}
+/* ---------- dictados ---------- */
+function pxSentences(L,min,max){const out=new Set();((window.READINGS||[])[L]||[]).forEach(r=>(r.text.match(/[^.!?]+[.!?]/g)||[]).forEach(s=>{s=s.replace(/^[\s"“”']+|[\s"“”']+$/g,"").replace(/\s+/g," ");const n=(s.match(/[A-Za-z']+/g)||[]).length;if(n>=min&&n<=max&&!/[“”"():;]/.test(s))out.add(s)}));
+  const sy=SYL(L);if(sy)sy.units.forEach(u=>u.lessons.forEach(l=>{if(l.dialogue)l.dialogue.lines.forEach(([w,en])=>{const n=(en.match(/[A-Za-z']+/g)||[]).length;if(n>=min&&n<=max&&!/[“”"():;]/.test(en))out.add(en.trim())})}));return[...out]}
+function pxDictHub(){pxOpen("Dictados");const L=pxLevel(),pool=pxSentences(L,4,[10,13,16,18,20,22][L]),best=getProg(`${L}-dict`);
+  body.innerHTML=`<h2>🎧 Dictados</h2><p class="lead">Escuchas una frase (hasta 3 veces) y la escribes tal cual. Al final ves la corrección. Lo que falles queda en tu cuaderno de errores.</p>
+    <p class="note" style="margin:0 0 6px"><b>Nivel</b></p>${pxLvChips()}
+    <div class="certcta" style="margin-top:20px;border-color:var(--sky)"><span>🎧</span><div><b>Dictado ${LV[L].k} · 10 frases</b><small>${pool.length} frases disponibles en este nivel${best?` · tu mejor puntaje: ${best.best} %`:""}</small></div><button class="btn sun" id="dxGo">Empezar</button></div>
+    <div class="tipbox" style="margin-top:18px">💡 Consejos: escucha la frase completa antes de escribir; fíjate en las palabras pequeñas (<i lang="en">a, the, to, of</i>), en las terminaciones (<i lang="en">-s, -ed</i>) y en las contracciones (<i lang="en">I'm, don't</i>). Las mayúsculas y la puntuación no cuentan.</div>`;
+  pxBindLv(pxDictHub);
+  $("dxGo").onclick=()=>{const items=shuffle(pool).slice(0,10).map(s=>({t:"dict",say:s}));
+    runSet({L,title:`Dictado ${LV[L].k}`,items,pass:PASS,again:()=>$("dxGo")?$("dxGo").click():pxDictHub(),save:(p,ok)=>saveProg(`${L}-dict`,p,ok),next:{label:"Otro dictado",go:()=>{pxDictHub();$("dxGo").click()}},
+      passMsg:"¡Muy buen oído! Cada dictado tiene frases distintas: haz otro para seguir entrenando.",failMsg:"Revisa las correcciones: casi siempre se escapan las palabras pequeñas y las terminaciones. Lo que fallaste queda en tu cuaderno."})}}
+/* ---------- shadowing ---------- */
+let SH=null;
+function pxShHub(){pxOpen("Shadowing");const L=pxLevel(),best=getProg(`${L}-shadow`);
+  const ok=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  body.innerHTML=`<h2>🗣️ Shadowing</h2><p class="lead">La técnica de los intérpretes: escuchas una frase y la repites <b>enseguida</b>, imitando el ritmo, la entonación y las palabras unidas. Después de cada audio el micrófono se abre solo.</p>
+    <p class="note" style="margin:0 0 6px"><b>Nivel</b></p>${pxLvChips()}
+    <p class="note" style="margin:16px 0 6px"><b>Velocidad</b></p><div class="chips" id="shRate">${[[.75,"Lenta"],[.92,"Normal"],[1.08,"Rápida"]].map(([r,t])=>`<button class="chip" data-r="${r}" aria-pressed="${(SH&&SH.rate||.92)===r}">${t}</button>`).join("")}</div>
+    <label class="shhide"><input type="checkbox" id="shHide" ${SH&&SH.hide?"checked":""}> Modo reto: ocultar el texto hasta después de repetir</label>
+    ${ok?"":`<div class="warn" style="margin-top:14px">Tu navegador no reconoce la voz. Puedes escuchar las frases, pero para calificarte usa Chrome o Edge.</div>`}
+    <div class="certcta" style="margin-top:20px;border-color:var(--mint)"><span>🗣️</span><div><b>Shadowing ${LV[L].k} · 8 frases</b><small>Frases de las conversaciones del nivel${best?` · tu mejor puntaje: ${best.best} %`:""}</small></div><button class="btn sun" id="shGo">Empezar</button></div>`;
+  pxBindLv(pxShHub);
+  SH=SH||{rate:.92,hide:false};
+  body.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{SH.rate=+b.dataset.r;body.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("shHide").onchange=e=>{SH.hide=e.target.checked};
+  $("shGo").onclick=()=>{const pool=pxSentences(L,4,[9,11,13,15,16,18][L]).filter(s=>!/^\W/.test(s));SH={...SH,L,items:shuffle(pool).slice(0,8),i:0,scores:[],said:"",state:"ready"};pxShRun()}}
+function pxShRun(){const s=SH,n=s.items.length;if(!s)return;pxOpen(`Shadowing ${LV[s.L].k}`,["Shadowing",pxShHub]);
+  if(s.i>=n){const avg=Math.round(s.scores.reduce((a,b)=>a+b,0)/Math.max(1,s.scores.length));saveProg(`${s.L}-shadow`,avg,avg>=PASS);
+    body.innerHTML=`<div class="result"><div class="rwho">Shadowing ${LV[s.L].k}</div><div class="lv">${avg} <span>%</span></div><p>${avg>=85?"¡Excelente! Suenas muy natural.":avg>=60?"¡Bien! Repite las frases donde se te escaparon palabras.":"Sigue practicando: usa la velocidad lenta y escucha cada frase dos veces antes de repetir."}</p></div>
+      <ul class="review">${s.items.map((t,j)=>`<li class="${(s.scores[j]||0)>=85?"ok":(s.scores[j]||0)>=50?"half":""}"><div class="rq" lang="en">${esc(t)}</div><div>${s.scores[j]!=null?s.scores[j]+" %":"Sin grabación"}</div></li>`).join("")}</ul>
+      <div class="ex-actions"><button class="btn dark" id="shAgain">Otra ronda</button><button class="btn sun" id="shOut">Volver a Práctica</button></div>`;
+    $("shAgain").onclick=()=>{pxShHub();$("shGo").click()};$("shOut").onclick=pxHub;return}
+  const t=s.items[s.i],tw=norm(t),done=s.state==="done",sw=new Set(norm(s.said||""));
+  const words=t.split(/(\s+)/).map(x=>{const k=norm(x)[0];return !k?esc(x):`<span class="${done?(sw.has(k)?"shok":"shmiss"):""}">${esc(x)}</span>`}).join("");
+  body.innerHTML=`<div class="progress"><i style="width:${s.i/n*100}%"></i></div><div class="qmeta"><span>Frase ${s.i+1} de ${n}</span><span>${LV[s.L].k}</span></div>
+    <p class="shtext ${s.hide&&!done?"blur":""}" lang="en">${words}</p>
+    <div class="shstate" aria-live="polite">${s.state==="play"?"🔊 Escucha…":s.state==="rec"?`<span class="shrec">● Repite ahora</span>`:done?`<b class="shscore">${s.scores[s.i]} %</b> ${s.said?`<span class="note">Entendí: “${esc(s.said)}”</span>`:""}`:s.err?`<span class="warn">${pxMicMsg(s.err)}</span>`:"Toca el botón: escucharás la frase y luego el micrófono se abre para que la repitas."}</div>
+    <div class="ex-actions" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><button class="btn sun" id="shPlay" ${s.state==="play"||s.state==="rec"?"disabled":""}>${done||s.err?"↻ Otra vez":"▶ Escuchar y repetir"}</button>
+      <button class="btn dark" id="shOnly" ${s.state==="play"||s.state==="rec"?"disabled":""}>🔊 Solo escuchar</button>
+      <span style="flex:1"></span><button class="btn ${done?"sun":"dark"}" id="shNext">${s.i+1<n?"Siguiente →":"Ver resultado"}</button></div>
+    ${done?`<p class="note">Las palabras en verde las dijiste bien; las rojas se te escaparon. Repite hasta que te salga natural.</p>`:""}`;
+  $("shOnly").onclick=()=>pxSay(t,s.rate);
+  $("shNext").onclick=()=>{stopSpeak();stopRec();if(s.scores[s.i]==null)s.scores[s.i]=0;s.i++;s.state="ready";s.said="";s.err=null;pxShRun()};
+  $("shPlay").onclick=()=>{s.state="play";s.err=null;pxShRun();pxSay(t,s.rate,()=>{if(SH!==s||s.state!=="play")return;s.state="rec";pxShRun();
+    pxListen(Math.max(4000,tw.length*700+2500),(alts,err)=>{if(SH!==s)return;if(!alts||!alts.length){s.state="ready";s.err=err||"no-speech";pxShRun();return}
+      const best=alts.map(a=>({a,v:wordAcc(t,a)})).sort((x,y)=>y.v-x.v)[0];s.said=best.a;s.scores[s.i]=Math.max(s.scores[s.i]||0,Math.round(best.v*100));s.state="done";pxShRun()})})}}
+/* ---------- pares mínimos ---------- */
+function pxMpHub(){pxOpen("Pares mínimos");const M=window.MINPAIRS||[],st=curStudent();
+  body.innerHTML=`<h2>👂 Pares mínimos</h2><p class="lead">Son palabras que solo cambian en un sonido, como <i lang="en">ship</i> y <i lang="en">sheep</i>. Si no distingues ese sonido, te confundes al escuchar y te malentienden al hablar. Empieza por los que más te cuesten.</p>
+    <div class="mpgrid">${M.map(m=>{const p=getProg("mp-"+m.id);return `<button class="mpcard ${p&&p.best>=80?"done":""}" data-m="${m.id}"><b lang="en">${esc(m.t)}</b><span>${esc(m.s)}</span><small>${p?`Mejor: ${p.best} %`:"Sin practicar"}</small></button>`}).join("")}</div>`;
+  body.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>pxMpSet(b.dataset.m))}
+function pxMpSet(id){const m=(window.MINPAIRS||[]).find(x=>x.id===id);if(!m)return;pxOpen(m.t,["Pares mínimos",pxMpHub]);
+  body.innerHTML=`<h2 lang="en">${esc(m.t)} <small style="color:var(--mute);font-size:18px">${esc(m.s)}</small></h2>
+    <div class="tipbox">👄 ${esc(m.tip)}</div>
+    <h3 style="margin:24px 0 10px">1. Escucha y compara</h3>
+    <div class="mppairs">${m.p.map(([a,ea,b,eb],i)=>`<div class="mppair"><button class="mpw" data-w="${esc(a)}"><b lang="en">🔊 ${esc(a)}</b><small>${esc(ea)}</small></button><span>vs</span><button class="mpw" data-w="${esc(b)}"><b lang="en">🔊 ${esc(b)}</b><small>${esc(eb)}</small></button></div>`).join("")}</div>
+    <h3 style="margin:28px 0 10px">2. ¿Cuál escuchas?</h3><p class="note" style="margin-top:0">Te digo una de las dos palabras y tú eliges cuál fue. 10 rondas.</p><div id="mpQuiz"><button class="btn sun" id="mpStart">Empezar el ejercicio</button></div>
+    <h3 style="margin:28px 0 10px">3. Ahora dilo tú</h3><p class="note" style="margin-top:0">Toca una palabra con el micrófono y dila. Te digo si se entendió la palabra correcta o la otra.</p>
+    <div class="mppairs" id="mpSay">${m.p.map(([a,,b],i)=>`<div class="mppair"><button class="mpw" data-say="${esc(a)}" data-other="${esc(b)}"><b lang="en">🎤 ${esc(a)}</b><small class="mpres"></small></button><span></span><button class="mpw" data-say="${esc(b)}" data-other="${esc(a)}"><b lang="en">🎤 ${esc(b)}</b><small class="mpres"></small></button></div>`).join("")}</div>`;
+  body.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>pxSay(b.dataset.w,.85));
+  body.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{const res=b.querySelector(".mpres"),w=b.dataset.say.toLowerCase(),o=b.dataset.other.toLowerCase();res.textContent="● Escuchando…";b.classList.remove("ok","bad");
+    pxListen(3500,(alts,err)=>{if(!alts||!alts.length){res.textContent=pxMicMsg(err);return}
+      const a=alts.map(x=>x.toLowerCase().trim()),hit=a.findIndex(x=>new RegExp("\\b"+w+"\\b").test(x)),hitO=a.findIndex(x=>new RegExp("\\b"+o+"\\b").test(x));
+      if(hit>=0&&(hitO<0||hit<hitO)){res.textContent="✓ ¡Se entendió bien!";b.classList.add("ok")}else{res.textContent=hitO>=0?`✗ Se entendió «${o}»`:`✗ Se entendió «${a[0]}»`;b.classList.add("bad")}})});
+  $("mpStart").onclick=()=>pxMpQuiz(m)}
+function pxMpQuiz(m){const rounds=[...Array(10)].map(()=>{const p=m.p[Math.floor(Math.random()*m.p.length)],s=Math.random()<.5?0:2;return{a:p[0],b:p[2],ans:p[s]}});let i=0,ok=0;
+  const box=$("mpQuiz");
+  const draw=(fb)=>{if(i>=rounds.length){const pct=ok*10;saveProg("mp-"+m.id,pct,pct>=80);box.innerHTML=`<div class="certcta" style="border-color:var(--sun)"><span>${pct>=80?"🎉":"💪"}</span><div><b>${ok} de 10 correctas · ${pct} %</b><small>${pct>=80?"¡Tu oído ya distingue este sonido!":"Vuelve a escuchar los pares de arriba y repite el ejercicio."}</small></div><button class="btn sun" id="mpAgain">Repetir</button></div>`;$("mpAgain").onclick=()=>pxMpQuiz(m);return}
+    const r=rounds[i],opts=Math.random()<.5?[r.a,r.b]:[r.b,r.a];
+    box.innerHTML=`<div class="mpq"><div class="qmeta"><span>Ronda ${i+1} de 10</span><span>${ok} correctas</span></div>
+      <button class="btn dark" id="mpPlay">🔊 Escuchar otra vez</button><div class="mpopts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}" lang="en" ${fb?"disabled":""}>${esc(o)}</button>`).join("")}</div>
+      <div class="mpfb">${fb||""}</div>${fb?`<button class="btn sun" id="mpNext">Siguiente →</button>`:""}</div>`;
+    $("mpPlay").onclick=()=>pxSay(r.ans,.85);
+    box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const good=b.dataset.o===r.ans;if(good)ok++;draw(good?`<b style="color:var(--ok)">✓ ¡Correcto! Era «${esc(r.ans)}».</b>`:`<b style="color:var(--coral)">✗ Era «${esc(r.ans)}», no «${esc(b.dataset.o)}».</b> <button class="ibtn" id="mpCmp">Comparar</button>`);
+      if($("mpCmp"))$("mpCmp").onclick=()=>{pxSay(r.ans,.85,()=>setTimeout(()=>pxSay(b.dataset.o,.85),350))}});
+    if($("mpNext"))$("mpNext").onclick=()=>{i++;draw();setTimeout(()=>pxSay(rounds[i]&&rounds[i].ans,.85),150)}};
+  draw();setTimeout(()=>pxSay(rounds[0].ans,.85),150)}
+/* ---------- situaciones ---------- */
+function pxSitHub(){pxOpen("Situaciones reales");const S2=window.SITUATIONS||[];
+  body.innerHTML=`<h2>✈️ Situaciones reales</h2><p class="lead">Módulos prácticos para la vida real: las frases que de verdad vas a necesitar, conversaciones completas con audio y un ejercicio final.</p>
+    <div class="mpgrid sit">${S2.map(s=>{const p=getProg("sit-"+s.id);return `<button class="mpcard ${p&&p.passed?"done":""}" data-s="${s.id}"><b>${s.ic} ${esc(s.t)}</b><span>${esc(s.d)}</span><small>Nivel sugerido: ${s.lv}${p?` · Mejor: ${p.best} %`:""}</small></button>`}).join("")}</div>`;
+  body.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>pxSit(b.dataset.s))}
+function pxSit(id,di){const s=(window.SITUATIONS||[]).find(x=>x.id===id);if(!s)return;stopDialog();pxOpen(s.t,["Situaciones",pxSitHub]);di=di||0;
+  const p=getProg("sit-"+s.id);
+  body.innerHTML=`<div class="eyebrow">Situaciones reales · nivel sugerido ${s.lv}</div><h2 style="margin-top:6px">${s.ic} ${esc(s.t)}</h2><p class="lead">${esc(s.d)}</p>
+    <nav class="ltoc"><a href="#sx-1" data-go="sx-1">1. Frases clave</a><a href="#sx-2" data-go="sx-2">2. Conversación</a><a href="#sx-3" data-go="sx-3">3. Práctica</a></nav>
+    <section class="lsec" id="sx-1"><h3><span>1</span>Frases clave</h3><ul class="sitph">${s.phrases.map(([en,es,n],i)=>`<li><button class="ibtn" data-ph="${i}" aria-label="Escuchar">🔊</button><div><b lang="en">${esc(en)}</b><span>${esc(es)}</span>${n?`<small>${esc(n)}</small>`:""}</div></li>`).join("")}</ul></section>
+    <section class="lsec" id="sx-2"><h3><span>2</span>Conversación</h3>${s.dialogues.length>1?`<div class="chips" style="margin-bottom:12px">${s.dialogues.map((d,j)=>`<button class="chip" data-dg="${j}" aria-pressed="${j===di}">${esc(d.title)}</button>`).join("")}</div>`:`<p class="note" style="margin-top:0"><b>${esc(s.dialogues[0].title)}</b></p>`}<div id="dlg"></div></section>
+    <section class="lsec" id="sx-3"><h3><span>3</span>Práctica</h3><p>${s.practice.length} ejercicios de escritura y escucha${s.practice.some(x=>x.t==="talk")?", y un role-play hablando":""}. Se aprueba con ${PASS} %.</p>
+      <div class="ex-actions" style="justify-content:flex-start"><button class="btn sun" id="sxGo">${p?(p.passed?`Repetir · mejor ${p.best} %`:`Intentar otra vez · ${p.last} %`):"Empezar la práctica"}</button></div></section>`;
+  body.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>pxSay(s.phrases[+b.dataset.ph][0]));
+  body.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:"smooth"})});
+  body.querySelectorAll("[data-dg]").forEach(b=>b.onclick=()=>{pxSit(id,+b.dataset.dg);setTimeout(()=>$("sx-2").scrollIntoView(),50)});
+  dialogView(s.dialogues[di],null);
+  $("sxGo").onclick=()=>{stopDialog();const want=LV.findIndex(l=>l.k===s.lv);let L=want;while(L>0&&!unlocked(L))L--;
+    runSet({L,title:`${s.t} · práctica`,items:s.practice,pass:PASS,again:()=>{pxSit(id);$("sxGo").click()},save:(pp,ok)=>saveProg("sit-"+s.id,pp,ok),next:{label:"Volver a Situaciones",go:pxSitHub}})}}
 
 /* ================= buscador de gramática ================= */
 const GRAM_EX=["I want to buy a new car.","I went to the store to buy milk.","She doesn't like coffee.","I have lived here for five years.","If I had money, I would travel.","I'm used to working late.","He told me to wait."];
