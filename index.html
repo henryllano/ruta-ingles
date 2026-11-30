@@ -535,6 +535,19 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 .mpfb{min-height:26px;margin-bottom:10px}
 .sitph{list-style:none;padding:0;margin:0;display:grid;gap:8px}.sitph li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .sitph div{display:grid;gap:2px}.sitph b{font-size:16px}.sitph span{color:var(--ink)}.sitph small{color:var(--mute)}
+.wkbox{border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:18px;background:var(--soft)}
+.wkhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.wkhead b{font-size:18px;display:block}.wkhead span{color:var(--mute);font-size:14px}
+.wkhead .chip[aria-pressed=true]{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.wkgrid{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr;gap:22px;margin-top:14px;align-items:end}
+.wkbars{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px;align-items:end}
+.wkday{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.wkday i{width:100%;max-width:30px;border-radius:6px 6px 3px 3px;background:var(--line);display:block;height:2%;max-height:78%}
+.wkday.met i{background:linear-gradient(180deg,#FFB800,#FF6B5A)}.wkday:not(.met) i{background:color-mix(in srgb,#FFB800 45%,var(--line))}.wkday small{font-size:11px;color:var(--mute);font-weight:700;min-height:14px}
+.wkday span{font-size:12px;font-weight:800;color:var(--mute)}.wkday.today span{color:var(--ink);text-decoration:underline 2px var(--sun);text-underline-offset:3px}
+.wkgoal{position:absolute;left:0;right:0;border-top:2px dashed color-mix(in srgb,var(--coral) 60%,transparent);pointer-events:none}
+.wknums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.wknums div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:1px}
+.wknums b{font-family:var(--f-display);font-size:22px}.wknums span{font-size:13px;color:var(--mute)}.wknums i{font-style:normal;font-size:12px;font-weight:800;color:var(--mute)}.wknums i.up{color:var(--ok)}.wknums i.down{color:var(--coral)}
+.wkmsg{margin:12px 0 0;font-weight:700}
+@media (max-width:700px){.wkgrid{grid-template-columns:1fr}.wkbox{padding:16px}}
 /* herramientas flotantes: diccionario, traductor y voz */
 .fab{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--navy);color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(24,32,58,.55)}
 .fab:hover{background:#26305a}.fab svg{width:20px;height:20px}
@@ -637,6 +650,7 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 
   <section class="block gut" id="niveles"><div class="in">
     <div id="rachaHome"></div>
+    <div id="weekHome"></div>
     <div id="srsHome"></div>
     <div id="nbHome"></div>
     <div class="head">
@@ -725,16 +739,16 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
   <div class="ex-body gut" id="exBody"></div>
 </div>
 
-<script src="practice-extra.js?v=1795718743"></script>
-<script src="vocab-extra.js?v=1795718743"></script>
-<script src="vocab.js?v=1795718743"></script>
-<script src="readings.js?v=1795718743"></script>
-<script src="explain.js?v=1795718743"></script>
-<script src="pron.js?v=1795718743"></script>
-<script src="dict.js?v=1795718743"></script>
-<script src="lessons.js?v=1795718743"></script>
-<script src="practica.js?v=1"></script>
-<script src="grammar.js?v=1795718743"></script>
+<script src="practice-extra.js?v=1796001440"></script>
+<script src="vocab-extra.js?v=1796001440"></script>
+<script src="vocab.js?v=1796001440"></script>
+<script src="readings.js?v=1796001440"></script>
+<script src="explain.js?v=1796001440"></script>
+<script src="pron.js?v=1796001440"></script>
+<script src="dict.js?v=1796001440"></script>
+<script src="lessons.js?v=1796001440"></script>
+<script src="practica.js?v=1796001440"></script>
+<script src="grammar.js?v=1796001440"></script>
 <script>
 const LV=[
   {k:"A1",name:"Principiante",lo:90,hi:100,can:"Te presentas y entiendes frases muy básicas.",bg:"#FFE7A3",w:["Hello!","Hi :)"]},
@@ -845,7 +859,7 @@ function tween(el,to,suffix="",dec=0){
     el.innerHTML=(from+(to-from)*e).toFixed(dec)+suffix;if(p<1)requestAnimationFrame(f)})(t0);
 }
 
-function render(){if(typeof renderSrs==="function")renderSrs();if(typeof renderRacha==="function")renderRacha();if(typeof renderNotebook==="function")renderNotebook();if(typeof renderPlanMe==="function")renderPlanMe();if(typeof renderPracticeHome==="function")renderPracticeHome();
+function render(){if(typeof renderSrs==="function")renderSrs();if(typeof renderRacha==="function")renderRacha();if(typeof renderNotebook==="function")renderNotebook();if(typeof renderPlanMe==="function")renderPlanMe();if(typeof renderPracticeHome==="function")renderPracticeHome();if(typeof renderWeek==="function")renderWeek();
   const k=LV[S.target].k,total=Math.max(0,Math.round(hrs(LV[S.target])-hoursAt(S.startPts)));
   const from=S.startPts?`desde ${lvOf(S.startPts).k} · ${lvOf(S.startPts).pct} %`:"desde cero";
   $("fromLbl").textContent=from;$("sFrom").textContent="Partiendo "+from;$("fromReset").hidden=!S.startPts;
@@ -1035,7 +1049,7 @@ const exam=$("exam"),body=$("exBody");
 function newExam(){X={step:0,name:"",email:"",idx:0,sel:null,plays:0,ans:{listen:[],written:[]},essay:"",sp:[],spSkip:false,spErr:null,result:null}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-exam]")){newExam();const st=curStudent();if(st){X.name=st.name;X.email=st.email||"";X.step=1;X.forced=mustPlace()}
   OV="exam";exam.hidden=false;document.body.style.overflow="hidden";renderCloseBtn(false);exRender()}});
-function closeExam(){OV=null;if(typeof stopScene==="function")stopScene();LVBACK=null;if(typeof stopReader==="function")stopReader();body.style.maxWidth="";stopRec();stopSpeak();exam.hidden=true;document.body.style.overflow="";renderCloseBtn();if(typeof renderRacha==="function"){renderRacha();renderSrs();renderNotebook();renderPlanMe()}}
+function closeExam(){OV=null;if(typeof stopScene==="function")stopScene();LVBACK=null;if(typeof stopReader==="function")stopReader();body.style.maxWidth="";stopRec();stopSpeak();exam.hidden=true;document.body.style.overflow="";renderCloseBtn();if(typeof renderRacha==="function"){renderRacha();renderSrs();renderNotebook();renderPlanMe();renderPracticeHome();renderWeek()}}
 function renderCloseBtn(confirm){if(OV==="who"&&!curStudent()){$("exCloseWrap").innerHTML="";return}if(OV==="exam"&&X&&X.forced&&X.step<5){$("exCloseWrap").innerHTML=`<button class="ex-close" id="exOut">Cerrar sesión</button>`;$("exOut").onclick=()=>{stopRec();stopSpeak();logout()};return}$("exCloseWrap").innerHTML=confirm?`<div class="ex-confirm">¿Salir? Se pierde el progreso. <button id="exYes">Salir</button><button class="no" id="exNo">Seguir</button></div>`:`<button class="ex-close" id="exClose">Salir ✕</button>`;
   if(confirm){$("exYes").onclick=closeExam;$("exNo").onclick=()=>renderCloseBtn(false)}else $("exClose").onclick=()=>needConfirm()?renderCloseBtn(true):closeExam()}
 let OV=null;
@@ -2585,6 +2599,36 @@ function pxSit(id,di){const s=(window.SITUATIONS||[]).find(x=>x.id===id);if(!s)r
   dialogView(s.dialogues[di],null);
   $("sxGo").onclick=()=>{stopDialog();const want=LV.findIndex(l=>l.k===s.lv);let L=want;while(L>0&&!unlocked(L))L--;
     runSet({L,title:`${s.t} · práctica`,items:s.practice,pass:PASS,again:()=>{pxSit(id);$("sxGo").click()},save:(pp,ok)=>saveProg("sit-"+s.id,pp,ok),next:{label:"Volver a Situaciones",go:pxSitHub}})}}
+
+/* ================= resumen semanal ================= */
+let WKOFF=0;
+function wkStart(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)-7*(off||0));return d}
+function wkStats(st,off){const a=wkStart(off).getTime(),b=a+7*DAYMS,inW=t=>t&&t>=a&&t<b;
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(a+i*DAYMS+12*3600e3);return Math.round(((st.act||{})[dkey(d)]||0)/60)});
+  const prog=Object.entries(st.prog||{});
+  const lessons=prog.filter(([k,p])=>p&&p.passed&&inW(p.passedAt||p.date)&&!/-q$|-final$|-xp-|-dict$|-shadow$|^mp-|^sit-/.test(k)).length;
+  const acts=prog.filter(([k,p])=>p&&inW(p.date)).length;
+  const errs=Object.values(st.errs||{}),mastered=errs.filter(e=>e.ok&&inW(e.last)).length,added=errs.filter(e=>inW(e.added)).length;
+  return{days,min:days.reduce((x,y)=>x+y,0),studied:days.filter(m=>m>0).length,lessons,acts,mastered,added}}
+const wkFmt=m=>m>=60?`${Math.floor(m/60)} h ${m%60?m%60+" min":""}`.trim():`${m} min`;
+function renderWeek(){const box=$("weekHome");if(!box)return;const st=curStudent();if(!st){box.innerHTML="";return}
+  const w=wkStats(st,WKOFF),p=wkStats(st,WKOFF+1),g=typeof rGoal==="function"?rGoal(st):10,max=Math.max(g,...w.days,1);
+  const cmp=(x,y,unit)=>{const d=x-y;return d>0?`<i class="up">▲ ${unit?wkFmt(d):d}</i>`:d<0?`<i class="down">▼ ${unit?wkFmt(-d):-d}</i>`:`<i>= igual</i>`};
+  const s=wkStart(WKOFF),e=new Date(s.getTime()+6*DAYMS),rng=`${s.getDate()} ${s.toLocaleDateString("es-CO",{month:"short"}).replace(".","")} – ${e.getDate()} ${e.toLocaleDateString("es-CO",{month:"short"}).replace(".","")}`;
+  const todayI=WKOFF?-1:(new Date().getDay()+6)%7;
+  const msg=!w.min&&!WKOFF?"Todavía no has estudiado esta semana. ¡Hoy es un buen día para empezar!":w.min>p.min&&p.min?`¡Vas ${wkFmt(w.min-p.min)} por encima de la semana anterior! 💪`:w.min&&w.min===p.min?"Mismo ritmo que la semana anterior. ¡Constancia!":w.min&&!p.min?"¡Buen arranque de semana!":w.min<p.min&&!WKOFF?`Te faltan ${wkFmt(p.min-w.min)} para igualar la semana pasada.`:"";
+  box.innerHTML=`<div class="wkbox"><div class="wkhead"><div><b>📊 ${WKOFF?"Semana pasada":"Tu semana"}</b><span>${rng}</span></div>
+      <div class="chips"><button class="chip" data-wk="0" aria-pressed="${!WKOFF}">Esta semana</button><button class="chip" data-wk="1" aria-pressed="${WKOFF===1}">Semana pasada</button></div></div>
+    <div class="wkgrid"><div class="wkbars" role="img" aria-label="Minutos por día: ${w.days.join(", ")}">${w.days.map((m,i)=>`<div class="wkday${i===todayI?" today":""}${m>=g?" met":""}"><small>${m||""}</small><i style="height:${Math.max(m?6:2,Math.round(m/max*100))}%"></i><span>${["L","M","M","J","V","S","D"][i]}</span></div>`).join("")}</div>
+      <div class="wknums">
+        <div><b>${wkFmt(w.min)}</b><span>de estudio</span>${cmp(w.min,p.min,1)}</div>
+        <div><b>${w.studied}/7</b><span>días estudiados</span>${cmp(w.studied,p.studied)}</div>
+        <div><b>${w.lessons}</b><span>lecciones aprobadas</span>${cmp(w.lessons,p.lessons)}</div>
+        <div><b>${w.acts}</b><span>ejercicios y quizzes</span>${cmp(w.acts,p.acts)}</div>
+        <div><b>${w.mastered}</b><span>errores dominados</span>${w.added?`<i>${w.added} ${w.added===1?"nuevo":"nuevos"} en el cuaderno</i>`:""}</div>
+      </div></div>
+    <p class="note" style="margin:8px 0 0">Minutos por día · en naranja los días que cumpliste tu meta de ${g} min.</p>${msg?`<p class="wkmsg">${msg}</p>`:""}</div>`;
+  box.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{WKOFF=+b.dataset.wk;renderWeek()})}
 
 /* ================= buscador de gramática ================= */
 const GRAM_EX=["I want to buy a new car.","I went to the store to buy milk.","She doesn't like coffee.","I have lived here for five years.","If I had money, I would travel.","I'm used to working late.","He told me to wait."];
