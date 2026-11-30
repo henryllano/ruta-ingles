@@ -502,6 +502,11 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 .nbbtns{display:flex;gap:8px;flex-wrap:wrap}
 .nbmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px;align-items:center}.nbact{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 .nblist s{color:var(--coral)}
+.certcta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid var(--sun);border-radius:14px;padding:16px 20px;background:color-mix(in srgb,#FFB800 12%,var(--bg));margin-top:14px}
+.certcta>span{font-size:38px}.certcta>div{flex:1;min-width:180px}.certcta b{display:block;font-size:18px}.certcta small{color:var(--mute);font-size:14px}
+.certform{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 20px}.certform label{width:100%}
+.certform input{flex:1;min-width:220px;padding:13px 14px;border:2px solid var(--line);border-radius:8px;font:17px inherit;font-family:inherit;background:var(--bg);color:var(--ink)}.certform input:focus{outline:none;border-color:var(--sun)}
+.certimg{width:100%;height:auto;border-radius:8px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);margin:6px 0 16px;display:block}
 /* herramientas flotantes: diccionario, traductor y voz */
 .fab{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--navy);color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(24,32,58,.55)}
 .fab:hover{background:#26305a}.fab svg{width:20px;height:20px}
@@ -1395,7 +1400,7 @@ let Q=null;
 /* progreso genérico por clave: lecciones, quizzes de unidad, examen final */
 function getProg(key){const st=curStudent();return st&&st.prog&&st.prog[key]||null}
 function saveProg(key,pct,passed){const db=loadDB(),st=db.find(s=>s.id===S.student);if(!st)return;st.prog=st.prog||{};const p=st.prog[key]||{};
-  st.prog[key]={best:Math.max(pct,p.best||0),last:pct,passed:!!p.passed||passed,tries:(p.tries||0)+1,date:Date.now()};saveDB(db)}
+  st.prog[key]={best:Math.max(pct,p.best||0),last:pct,passed:!!p.passed||passed,tries:(p.tries||0)+1,date:Date.now(),passedAt:p.passedAt||(passed?Date.now():undefined)};saveDB(db)}
 /* quiz de 10 preguntas de los niveles que aún no tienen temario */
 function openQuiz(L){
   runSet({L,title:`Quiz ${LV[L].k}`,items:QZ[L],pass:PASS,
@@ -1519,6 +1524,7 @@ function qResult(){
       ${(a.it.t==="listen"||a.it.t==="talk"&&a.it.say)&&a.pts<1?`<div class="rx">El audio decía: “${esc(a.it.say)}”</div>`:""}${a.pts<1&&typeof NB_TYPES!=="undefined"&&NB_TYPES.includes(a.it.t)&&nbSentence(a.it)?`<button class="ibtn" data-why2="${ai}" style="margin:8px 0 0">🧠 ¿Por qué?</button>`:""}</li>`).join("")}</ul>
     <div class="ex-actions"><button class="btn dark" id="qAgain">Repetir</button>${Q.passed&&c.next?`<button class="btn sun" id="qNextB">${esc(c.next.label)}</button>`:`<button class="btn sun" id="qBack">${LVBACK!=null?"Volver al temario":"Volver a los niveles"}</button>`}</div>`;
   $("qAgain").onclick=c.again;
+  if(c.certL!=null&&Q.passed){body.querySelector(".result").insertAdjacentHTML("afterend",`<div class="certcta" style="margin-top:18px"><span>🎓</span><div><b>¡Aprobaste el nivel ${LV[c.certL].k}!</b><small>Ya puedes descargar tu certificado.</small></div><button class="btn sun" id="qCert">Ver mi certificado</button></div>`);$("qCert").onclick=()=>certView(c.certL)}
   if($("qNb"))$("qNb").onclick=nbView;
   body.querySelectorAll("[data-why2]").forEach(b=>b.onclick=()=>{const it=Q.ans[+b.dataset.why2].it;gramAsk(nbSentence(it),nbRight(it).split(/\s+/)[0])});
   body.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{const [u,k]=b.dataset.rep.split("-").map(Number);lessonView(Q.L,u,k)});
@@ -1840,6 +1846,7 @@ function sylLevelHome(L){
         <span class="stitle"><b>${esc(s.title)}</b>${s.type==="lesson"?`<small>${esc(sy.units[ui].lessons[s.k].goal)}${sy.units[ui].lessons[s.k].reading!=null?" · incluye lectura":""}</small>`:`<small>Escritura (gramática y una redacción corta), escucha y habla sobre los temas de la unidad</small>`}</span>
         ${pill(s.key)}</button>`).join("")}${xpOf(L,ui)?`<button class="srow xp" data-xp="${ui}"><span class="sday">Extra</span><span class="stitle"><b>Práctica extra · escucha y conversación</b><small>${xpOf(L,ui).length} ejercicios: audios largos, responder hablando con tus propias palabras y pronunciación. Opcional, pero muy recomendada.</small></span>${pill(xpKey(L,ui))}</button>`:""}</section>`).join("")}
     <section class="unit final"><button class="srow final${stepOpen(L,finKey(L))?"":" locked"}" data-key="${finKey(L)}"><span class="sday">Final</span><span class="stitle"><b>Examen final ${LV[L].k}</b><small>Una pregunta de cada una de las ${sylSteps(L).filter(s=>s.type==="lesson").length} lecciones, escucha de cada unidad, habla y redacción. Con ${Math.max(sy.final.pass||0,PASS)} % apruebas el nivel.</small></span>${pill(finKey(L))}</button></section>
+    ${getProg(finKey(L))&&getProg(finKey(L)).passed?`<div class="certcta"><span>🎓</span><div><b>¡Aprobaste el nivel ${LV[L].k}!</b><small>Descarga tu certificado con tu nombre, nota y fecha.</small></div><button class="btn sun" id="goCert">Ver certificado</button></div>`:""}
     <h3 style="font-size:24px;margin:34px 0 14px">Recursos del nivel</h3>
     <div class="tiles">
       <button class="tile" style="background:#C9E6FF" id="tRead"><b>Lecturas</b><span>Escucha los textos, toca cada palabra para ver su significado y califica tu pronunciación.</span><small>${rs.length} lecturas</small></button>
@@ -1847,7 +1854,7 @@ function sylLevelHome(L){
       <button class="tile" style="background:#CFF5E6" id="tSrs"><b>Repaso de hoy</b><span>Las palabras que ya aprendiste vuelven a los 1, 3, 7, 14 y 30 días: escúchalas, dilas y escríbelas.</span><small>${srsDue().length} para hoy · ${srsAll().length} en repaso</small></button>
     </div>`;
 }
-function bindSylHome(L){
+function bindSylHome(L){if($("goCert"))$("goCert").onclick=()=>certView(L);
   const steps=sylSteps(L),nxt=steps.find(s=>!isDone(s.key))||steps[steps.length-1];
   $("goNext").onclick=()=>openStep(L,nxt);
   $("tSrs").onclick=()=>{if(srsDue().length)srsReview();else{$("tSrs").querySelector("small").textContent="Nada para hoy ✓ · vuelve mañana"}};
@@ -2061,7 +2068,7 @@ function finalExam(L){const sy=SYL(L),f=sy.final,key=finKey(L),shuf=a=>a.map(x=>
   const write=pickFresh([...f.extra,...allU].filter(x=>x.t==="write"),1,seen).map(x=>({...x,min:Math.max(x.min||0,30),_topic:"Redacción"}));
   const gen=sy.units.flatMap((u,ui)=>audioItems(u.lessons,2,1).map(x=>({...x,_topic:x.t==="oral"?"Habla":`Unidad ${ui+1} · escucha`,_unit:ui})));
   const items=[...shuf([...perLesson,...listens,...extraL,...gen.filter(x=>x.t==="listen")]),...orals,...gen.filter(x=>x.t==="oral"),...write];
-  runSet({L,title:`Examen final ${LV[L].k}`,items,seenKey:key,pass:Math.max(f.pass||0,PASS),topics:true,save:(p,ok)=>saveProg(key,p,ok),again:()=>finalExam(L),
+  runSet({L,certL:L,title:`Examen final ${LV[L].k}`,items,seenKey:key,pass:Math.max(f.pass||0,PASS),topics:true,save:(p,ok)=>saveProg(key,p,ok),again:()=>finalExam(L),
     passMsg:L<5?`¡Felicitaciones! Aprobaste ${LV[L].k}. Ya puedes pasar a ${LV[L+1].k}.`:"¡Felicitaciones! Completaste la ruta.",
     failMsg:`Necesitas ${Math.max(f.pass||0,PASS)} % para aprobar ${LV[L].k}. Mira abajo los temas donde fallaste, repasa esas lecciones y vuelve a intentarlo.`,
     next:L<5?{label:`Ir al nivel ${LV[L+1].k}`,go:()=>openLevel(L+1)}:null})}
@@ -2290,6 +2297,80 @@ function nbView(){OV="level";LVBACK=null;stopReader&&stopReader();exam.hidden=fa
   body.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>upd(+b.dataset.ok,(E,id)=>{E[id].ok=true;E[id].b=NB_DAYS.length}));
   body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("¿Borrar este error del cuaderno?"))upd(+b.dataset.del,(E,id)=>{delete E[id]})});
   body.querySelectorAll("[data-why]").forEach(b=>b.onclick=()=>{const e=list[+b.dataset.why];gramAsk(nbSentence(e.it),nbRight(e.it).split(/\s+/)[0])})}
+
+/* ================= certificado por nivel ================= */
+function certHash(t){let h=2166136261;for(const c of String(t)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(7,"0").slice(-6)}
+function certData(L){const st=curStudent(),p=getProg(finKey(L));if(!st||!p||!p.passed)return null;
+  const d=new Date(p.passedAt||p.date||Date.now()),name=(st.certName||"").trim();
+  const ymd=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+  const lessons=sylSteps(L).filter(s=>s.type==="lesson"),done=lessons.filter(s=>isDone(s.key)).length;
+  return{L,name,score:p.best,date:d,lessons:done,total:lessons.length,min:typeof rTotalMin==="function"?rTotalMin(st):0,
+    code:`RUTA-${LV[L].k}-${ymd}-${certHash(name.toLowerCase()+"|"+L+"|"+ymd)}`}}
+async function certCanvas(c){
+  const W=2000,H=1414,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  try{await document.fonts.load('800 80px "Sora"');await document.fonts.load('600 40px "Nunito Sans"')}catch(e){}
+  const DISP='"Sora","Trebuchet MS",Arial,sans-serif',BODY='"Nunito Sans",Arial,sans-serif',NAVY="#18203A",SUN="#FFB800",CORAL="#FF6B5A",MUTE="#5B6478";
+  g.fillStyle="#FFFDF7";g.fillRect(0,0,W,H);
+  /* marco */
+  g.fillStyle=NAVY;g.fillRect(0,0,W,26);g.fillRect(0,H-26,W,26);g.fillRect(0,0,26,H);g.fillRect(W-26,0,26,H);
+  g.strokeStyle=SUN;g.lineWidth=6;g.strokeRect(60,60,W-120,H-120);
+  g.strokeStyle="#E8DFC4";g.lineWidth=2;g.strokeRect(80,80,W-160,H-160);
+  /* esquinas decorativas */
+  g.fillStyle=SUN;[[60,60],[W-60,60],[60,H-60],[W-60,H-60]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,22,0,Math.PI*2);g.fill()});
+  /* logo (birrete) */
+  const lx=W/2,ly=190;g.save();g.translate(lx-60,ly-60);g.scale(3,3);
+  g.fillStyle=SUN;g.beginPath();g.moveTo(20,6);g.lineTo(2,15);g.lineTo(20,24);g.lineTo(38,15);g.closePath();g.fill();
+  g.fillStyle=NAVY;g.beginPath();g.moveTo(9,19);g.lineTo(9,27);g.bezierCurveTo(9,30,14,33,20,33);g.bezierCurveTo(26,33,31,30,31,27);g.lineTo(31,19);g.lineTo(20,24.5);g.closePath();g.fill();
+  g.strokeStyle=CORAL;g.lineWidth=2.5;g.lineCap="round";g.beginPath();g.moveTo(35,16);g.lineTo(35,26);g.stroke();g.restore();
+  g.textAlign="center";g.textBaseline="alphabetic";
+  g.fillStyle=NAVY;g.font=`800 34px ${DISP}`;g.fillText("RUTA A1 → C2 · CURSO DE INGLÉS",W/2,300);
+  g.fillStyle=CORAL;g.font=`700 30px ${DISP}`;g.fillText("CERTIFICADO DE NIVEL",W/2,380);
+  g.fillStyle=MUTE;g.font=`600 40px ${BODY}`;g.fillText("Se otorga a",W/2,470);
+  /* nombre: se ajusta al ancho */
+  let fs=110;g.font=`800 ${fs}px ${DISP}`;while(g.measureText(c.name).width>W-420&&fs>50){fs-=4;g.font=`800 ${fs}px ${DISP}`}
+  g.fillStyle=NAVY;g.fillText(c.name,W/2,600);
+  g.fillStyle=SUN;g.fillRect(W/2-360,640,720,6);
+  g.fillStyle="#2A3149";g.font=`600 40px ${BODY}`;
+  g.fillText("por completar y aprobar el nivel",W/2,730);
+  g.fillStyle=NAVY;g.font=`800 92px ${DISP}`;g.fillText(`${LV[c.L].k} · ${LV[c.L].name}`,W/2,850);
+  g.fillStyle="#2A3149";g.font=`600 36px ${BODY}`;
+  g.fillText("según el Marco Común Europeo de Referencia para las lenguas (MCER)",W/2,920);
+  g.fillStyle=MUTE;g.font=`600 32px ${BODY}`;
+  const facts=[`Examen final: ${c.score} %`,`${c.lessons} de ${c.total} lecciones aprobadas`];
+  if(c.min>=60)facts.push(`${Math.floor(c.min/60)} h de estudio registradas`);
+  g.fillText(facts.join("   ·   "),W/2,1000);
+  g.fillStyle="#2A3149";g.font=`italic 600 32px ${BODY}`;g.fillText(`«${LV[c.L].can}»`,W/2,1065);
+  /* pie */
+  const fecha=c.date.toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"});
+  g.strokeStyle=NAVY;g.lineWidth=2;g.beginPath();g.moveTo(300,1215);g.lineTo(760,1215);g.moveTo(W-760,1215);g.lineTo(W-300,1215);g.stroke();
+  g.fillStyle=NAVY;g.font=`700 32px ${DISP}`;g.fillText(fecha,530,1195);g.fillText("Ruta A1 → C2",W-530,1195);
+  g.fillStyle=MUTE;g.font=`600 26px ${BODY}`;g.fillText("Fecha de aprobación",530,1255);g.fillText("Programa de inglés",W-530,1255);
+  /* sello */
+  g.save();g.translate(W/2,1215);g.fillStyle=SUN;g.beginPath();for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?78:92;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();
+  g.fillStyle=NAVY;g.beginPath();g.arc(0,0,64,0,Math.PI*2);g.fill();g.fillStyle=SUN;g.font=`800 44px ${DISP}`;g.textBaseline="middle";g.fillText(LV[c.L].k,0,2);g.restore();
+  g.textBaseline="alphabetic";g.fillStyle=MUTE;g.font=`600 22px ${BODY}`;g.fillText(`Código: ${c.code}`,W/2,1335);
+  return cv}
+function certView(L){const c0=certData(L);if(!c0){openLevel(L);return}
+  OV="level";LVBACK=L;exam.hidden=false;document.body.style.overflow="hidden";renderCloseBtn(false);body.style.maxWidth="980px";exam.scrollTop=0;
+  $("exSteps").innerHTML=`<span class="on">Certificado ${LV[L].k}</span>`;addBack();
+  const st=curStudent(),guess=c0.name||(/^invitado$/i.test(st.name)?"":st.name);
+  body.innerHTML=`<h2>🎓 ¡Felicitaciones! Aprobaste el nivel ${LV[L].k}</h2>
+    <p class="lead">Escribe tu nombre completo tal como quieres que aparezca en el certificado. Después lo puedes descargar como imagen o guardar como PDF.</p>
+    <div class="certform"><label for="cName"><b>Nombre completo</b></label><input id="cName" maxlength="60" autocomplete="name" value="${esc(guess)}" placeholder="Ej.: María Fernanda López"><button class="btn sun" id="cMake">Ver mi certificado</button></div>
+    <div id="cOut"></div>`;
+  const make=async()=>{const nm=$("cName").value.trim().replace(/\s+/g," ");if(nm.length<3){$("cName").focus();$("cOut").innerHTML=`<p class="note" style="color:var(--coral)">Escribe tu nombre completo (mínimo 3 letras).</p>`;return}
+    const db=loadDB(),s=db.find(x=>x.id===S.student);if(s){s.certName=nm;saveDB(db)}
+    const c=certData(L);$("cOut").innerHTML=`<p class="note">Generando…</p>`;const cv=await certCanvas(c),url=cv.toDataURL("image/png");
+    const file=`Certificado-${LV[L].k}-${nm.replace(/[^\wÀ-ÿ]+/g,"-")}.png`;
+    $("cOut").innerHTML=`<img class="certimg" src="${url}" alt="Certificado de nivel ${LV[L].k} de ${esc(nm)}">
+      <div class="ex-actions" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><a class="btn sun" id="cDl" href="${url}" download="${esc(file)}">⬇ Descargar imagen</a><button class="btn dark" id="cPdf">🖨 Guardar como PDF</button>${navigator.share?`<button class="btn dark" id="cShare">Compartir</button>`:""}</div>
+      <p class="note">Para el PDF: en la ventana de impresión elige «Guardar como PDF» y orientación horizontal. Código del certificado: <b>${esc(c.code)}</b>.</p>`;
+    $("cPdf").onclick=()=>{const w=window.open("","_blank");if(!w){alert("Permite las ventanas emergentes para guardar el PDF, o usa «Descargar imagen».");return}
+      w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(file.replace(".png",""))}</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;height:100%}img{width:100%;height:100vh;object-fit:contain;display:block}</style></head><body><img src="${url}" onload="setTimeout(()=>print(),300)"></body></html>`);w.document.close()};
+    if($("cShare"))$("cShare").onclick=async()=>{try{const blob=await (await fetch(url)).blob();const f=new File([blob],file,{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:`Certificado ${LV[L].k}`,text:`¡Aprobé el nivel ${LV[L].k} de inglés! 🎓`});else await navigator.share({title:`Certificado ${LV[L].k}`,text:`¡Aprobé el nivel ${LV[L].k} de inglés! 🎓`})}catch(e){}}};
+  $("cMake").onclick=make;$("cName").onkeydown=e=>{if(e.key==="Enter")make()};
+  if(guess)make();else $("cName").focus()}
 
 /* ================= buscador de gramática ================= */
 const GRAM_EX=["I want to buy a new car.","I went to the store to buy milk.","She doesn't like coffee.","I have lived here for five years.","If I had money, I would travel.","I'm used to working late.","He told me to wait."];
