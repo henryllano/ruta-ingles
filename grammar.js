@@ -344,7 +344,7 @@
             may: ["puede que; ¿puedo…? (formal)", "posibilidad o permiso formal", "a2-u7-l2"],
             will: ["futuro (-ré, -rás…)", "el futuro: decisiones del momento, promesas y predicciones", "a2-u3-l3"],
             would: ["-ría (condicional)", "algo imaginario o hipotético («haría, iría»), o cortesía", "b1-u3-l3"],
-            shall: ["¿…?, ofrecer o sugerir", "ofrecer o sugerir en preguntas: Shall we go? = ¿nos vamos?", "a2-u3-l3"]
+            shall: ["ofrecer o sugerir (Shall we…?)", "ofrecimientos y sugerencias en preguntas: Shall we go? = ¿nos vamos?, Shall I help you? = ¿te ayudo? (es más británico y algo formal)", "a2-u3-l3"]
           }[a];
           const q = i === sentStart(i) || WH.has(w(prevWord(i)));
           card({ k: "modal-" + a, at: [i, j], lv: a === "would" || a === "might" || a === "may" ? "A2" : "A1", t: `${say(i, j)}: ${MD[0]}`,
@@ -617,7 +617,7 @@
         const DAYS = /^(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays|weekdays|christmas|my|the|her|his|your|new)$/;
         const tw = c || "";
         let h = null;
-        if (a === "at" && (/^\d/.test(b) || /^(night|noon|midnight|the|christmas|lunchtime|dawn|weekends?)$/.test(b) && (b !== "the" || /^(weekend|moment|end|beginning|same)$/.test(tw)))) h = `${E("at")} se usa para un <b>punto exacto</b>: la hora (${I("at 7 o'clock")}), ${I("at night, at noon, at the weekend")}. Truco: ${E("at")} = punto, ${E("on")} = día, ${E("in")} = periodo largo.`;
+        if (a === "at" && (/^\d/.test(b) || /^(night|noon|midnight|the|christmas|lunchtime|dawn|weekends?)$/.test(b) && (b !== "the" || /^(weekend|moment|end|beginning|same)$/.test(tw)))) h = `${E("at")} se usa para un <b>punto exacto</b>: la hora (${I("at 7 o'clock")}), ${I("at night, at noon, at the weekend")} (en EE. UU.: ${I("on the weekend")}). Truco: ${E("at")} = punto, ${E("on")} = día, ${E("in")} = periodo largo.`;
         else if (a === "on" && (/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?$/.test(b) || (/^(my|her|his|your|christmas|new)$/.test(b) && /^(birthday|day|eve|year's)$/.test(tw)) || /^\d+(st|nd|rd|th)?$/.test(b) || (b === "the" && /^\d|first|second|third|weekend/.test(tw)))) h = `${E("on")} se usa para <b>días y fechas</b>: ${I("on Monday, on May 5th, on my birthday")}. Truco: ${E("at")} = hora exacta, ${E("on")} = día, ${E("in")} = periodo largo (mes, año, estación).`;
         else if (a === "in" && (/^(january|february|march|april|may|june|july|august|september|october|november|december|summer|winter|spring|autumn|fall)$/.test(b) || /^(19|20)\d\d$/.test(b) || (b === "the" && /^(morning|afternoon|evening|past|future|century|80s|90s)$/.test(tw)))) h = `${E("in")} se usa para <b>periodos largos</b>: meses (${I("in July")}), años (${I("in 2020")}), estaciones y partes del día (${I("in the morning")}). Truco: ${E("at")} = hora, ${E("on")} = día, ${E("in")} = periodo largo. Ojo: ${I("at night")}, pero ${I("in the morning")}.`;
         if (h) { card({ k: "prept-" + a, at: [i, b === "the" || b === "my" || b === "her" || b === "his" || b === "your" ? i + 2 : i + 1], lv: "A1", t: `${say(i, b === "the" || b === "my" || b === "her" || b === "his" || b === "your" ? i + 2 : i + 1)}: preposición de tiempo`, h, f: "at + hora · on + día / fecha · in + mes / año / periodo", les: "a1-dias-meses-y-fechas" }); continue; }

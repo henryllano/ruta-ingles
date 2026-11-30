@@ -9,24 +9,24 @@ window.MINPAIRS = [
     p: [["cat", "gato", "cut", "cortar"], ["hat", "sombrero", "hut", "choza"], ["bag", "bolsa", "bug", "bicho"], ["cap", "gorra", "cup", "taza"], ["ran", "corrió", "run", "correr"], ["match", "partido", "much", "mucho"], ["fan", "ventilador", "fun", "diversión"], ["mad", "bravo", "mud", "barro"]] },
   { id: "e", t: "bad o bed", s: "/æ/ y /e/", tip: "La /e/ de bed es como nuestra «e». La /æ/ de bad está entre «a» y «e»: pon la boca para decir «a» y trata de decir «e». Si dices «bed» cuando quieres decir «bad», cambias «malo» por «cama».",
     p: [["bad", "malo", "bed", "cama"], ["man", "hombre", "men", "hombres"], ["sad", "triste", "said", "dijo"], ["pan", "sartén", "pen", "esfero"], ["bat", "murciélago", "bet", "apuesta"], ["had", "tuvo", "head", "cabeza"], ["sat", "se sentó", "set", "poner"]] },
-  { id: "er", t: "work o walk", s: "/ɜː/ y /ɔː/", tip: "La /ɜː/ de work, bird, shirt no existe en español: es un sonido neutro, con los labios relajados y la lengua en el centro, como «er» sin pronunciar la r. La /ɔː/ de walk es una «o» larga y redonda. Por eso «I work» y «I walk» suenan distinto.",
+  { id: "er", t: "work o walk", s: "/ɜː/ y /ɔː/", tip: "La /ɜː/ de work, bird, shirt no existe en español: es un sonido neutro, con los labios relajados y la lengua en el centro; en inglés americano se oye como una «r» larga: «wrrk». La /ɔː/ de walk es una «o» abierta y larga, y la l no suena: «wook». Por eso «I work» y «I walk» suenan distinto.",
     p: [["work", "trabajar", "walk", "caminar"], ["word", "palabra", "ward", "pabellón"], ["bird", "pájaro", "bored", "aburrido"], ["shirt", "camisa", "short", "corto"], ["firm", "empresa", "form", "formulario"], ["burn", "quemar", "born", "nacido"], ["turn", "girar", "torn", "roto"]] },
   { id: "bv", t: "berry o very", s: "/b/ y /v/", tip: "En español la b y la v suenan igual, pero en inglés no. La /b/ se hace juntando los dos labios. La /v/ se hace apoyando los dientes de arriba en el labio de abajo y dejando salir el aire con vibración, como un zumbido.",
-    p: [["berry", "baya", "very", "muy"], ["ban", "prohibir", "van", "camioneta"], ["best", "mejor", "vest", "chaleco"], ["boat", "bote", "vote", "votar"], ["bet", "apostar", "vet", "veterinario"], ["bowl", "tazón", "vole", "ratón de campo"], ["curb", "andén", "curve", "curva"]] },
+    p: [["berry", "baya", "very", "muy"], ["ban", "prohibir", "van", "camioneta"], ["best", "mejor", "vest", "chaleco"], ["boat", "bote", "vote", "votar"], ["bet", "apostar", "vet", "veterinario"], ["base", "base", "vase", "florero"], ["curb", "andén", "curve", "curva"]] },
   { id: "sh", t: "ship o chip", s: "/ʃ/ y /tʃ/", tip: "La /tʃ/ de chip es nuestra «ch». La /ʃ/ de ship es el sonido que hacemos para pedir silencio: «shhh», sin golpe al principio. Muchos hispanohablantes dicen «chip» cuando quieren decir «ship».",
     p: [["ship", "barco", "chip", "chip"], ["share", "compartir", "chair", "silla"], ["wash", "lavar", "watch", "mirar"], ["shoes", "zapatos", "choose", "escoger"], ["sheet", "hoja", "cheat", "hacer trampa"], ["cash", "efectivo", "catch", "atrapar"], ["shop", "tienda", "chop", "picar"]] },
-  { id: "th", t: "three o tree", s: "/θ/ y /t/", tip: "La /θ/ de three se hace con la punta de la lengua entre los dientes, soplando suave (como la «z» de España). La /t/ se hace con la lengua detrás de los dientes. Si no sacas la lengua, «three» (tres) se convierte en «tree» (árbol).",
+  { id: "th", t: "three o tree", s: "/θ/ y /t/", tip: "La /θ/ de three se hace con la punta de la lengua entre los dientes, soplando suave (como la «z» o la «c» de España en «cerveza»). La /t/ se hace con la lengua detrás de los dientes. Si no sacas la lengua, «three» (tres) se convierte en «tree» (árbol).",
     p: [["three", "tres", "tree", "árbol"], ["thin", "delgado", "tin", "lata"], ["thank", "agradecer", "tank", "tanque"], ["both", "ambos", "boat", "bote"], ["thought", "pensé", "taught", "enseñé"], ["path", "camino", "pat", "palmadita"], ["faith", "fe", "fate", "destino"]] },
   { id: "dh", t: "they o day", s: "/ð/ y /d/", tip: "La /ð/ de they, the, this es como la /θ/ (lengua entre los dientes) pero con vibración en la garganta, parecida a la «d» suave de «nada». La /d/ inglesa es más fuerte, con la lengua detrás de los dientes.",
     p: [["they", "ellos", "day", "día"], ["then", "entonces", "den", "guarida"], ["those", "esos", "doze", "dormitar"], ["though", "aunque", "dough", "masa"], ["breathe", "respirar", "breed", "criar"], ["there", "allá", "dare", "atreverse"]] },
-  { id: "j", t: "jet o yet", s: "/dʒ/ y /j/", tip: "La /dʒ/ de jet, job, John es como una «ch» con voz, parecida a la «y» fuerte de algunos acentos («yo» en Argentina, pero con golpe). La /j/ de yet, yes, you es suave, como la «i» de «hielo».",
-    p: [["jet", "avión", "yet", "todavía"], ["jam", "mermelada", "yam", "ñame"], ["joke", "chiste", "yolk", "yema"], ["jail", "cárcel", "yale", "Yale"], ["juice", "jugo", "use", "uso"], ["jeer", "abuchear", "year", "año"]] },
-  { id: "h", t: "hat o at", s: "/h/ y sin sonido", tip: "La h inglesa sí suena: es un soplido suave, como cuando empañas un vidrio, más suave que nuestra «j». Si no la dices, «heat» (calor) se convierte en «eat» (comer), y «hungry» se oye como «angry» (bravo).",
-    p: [["hat", "sombrero", "at", "en"], ["hear", "oír", "ear", "oreja"], ["heat", "calor", "eat", "comer"], ["hold", "sostener", "old", "viejo"], ["hand", "mano", "and", "y"], ["hate", "odiar", "eight", "ocho"], ["hungry", "con hambre", "angry", "bravo"]] },
+  { id: "j", t: "jet o yet", s: "/dʒ/ y /j/", tip: "La /dʒ/ de jet, job, John es como nuestra «ch» pero con vibración en la garganta, parecida a la «y» fuerte de «¡yo!» cuando se dice con énfasis. La /j/ de yet, yes, you es suave, como la «i» de «hielo». Ojo: la j inglesa nunca suena como nuestra «j».",
+    p: [["jet", "avión", "yet", "todavía"], ["jam", "mermelada", "yam", "ñame"], ["joke", "chiste", "yolk", "yema"], ["jot", "anotar rápido", "yacht", "yate"], ["jeer", "abuchear", "year", "año"]] },
+  { id: "h", t: "hat o at", s: "/h/ y sin sonido", tip: "La h inglesa sí suena: es un soplido suave, como cuando empañas un vidrio, más suave que nuestra «j». Si no la dices, «heat» (calor) se convierte en «eat» (comer) y «hold» (sostener) en «old» (viejo). Y al revés: no la pongas donde no va, como en «hour» y «honest», que se escriben con h pero no la pronuncian.",
+    p: [["hat", "sombrero", "at", "en"], ["hear", "oír", "ear", "oreja"], ["heat", "calor", "eat", "comer"], ["hold", "sostener", "old", "viejo"], ["hand", "mano", "and", "y"], ["hate", "odiar", "eight", "ocho"]] },
   { id: "z", t: "zoo o sue", s: "/z/ y /s/", tip: "La /z/ inglesa vibra, como el zumbido de una abeja: «zzz». En español casi siempre decimos /s/. Cuidado al final de palabra: «prize» (premio) vibra, «price» (precio) no. Pon la mano en la garganta y sentirás la diferencia.",
     p: [["zoo", "zoológico", "sue", "demandar"], ["prize", "premio", "price", "precio"], ["eyes", "ojos", "ice", "hielo"], ["rise", "subir", "rice", "arroz"], ["lose", "perder", "loose", "suelto"], ["peas", "arvejas", "peace", "paz"], ["his", "de él", "hiss", "silbido"]] },
   { id: "u", t: "full o fool", s: "/ʊ/ y /uː/", tip: "La /uː/ de fool, food, pool es una «u» larga con los labios bien redondos. La /ʊ/ de full, good, book es corta y relajada, con los labios casi sueltos. «Look» no se dice «luuk».",
-    p: [["full", "lleno", "fool", "tonto"], ["pull", "halar", "pool", "piscina"], ["look", "mirar", "Luke", "Lucas"], ["should", "debería", "shoed", "herrado"], ["would", "haría", "wooed", "cortejado"], ["could", "podría", "cooed", "arrulló"]] }
+    p: [["full", "lleno", "fool", "tonto"], ["pull", "halar", "pool", "piscina"], ["look", "mirar", "Luke", "Lucas"], ["soot", "hollín", "suit", "traje"], ["stood", "se paró", "stewed", "guisado"], ["could", "podría", "cooed", "arrulló"]] }
 ];
 
 /* ---------- situaciones reales ---------- */
@@ -38,7 +38,7 @@ window.SITUATIONS = [
       ["Here's my passport and my booking reference.", "Aquí está mi pasaporte y mi código de reserva.", "Booking reference = código de reserva."],
       ["Can I have a window seat, please?", "¿Me puede dar una silla de ventana?", "Aisle seat = silla de pasillo."],
       ["How many bags can I check?", "¿Cuántas maletas puedo documentar?", "Carry-on = equipaje de mano."],
-      ["Is this flight on time?", "¿Este vuelo está a tiempo?", "Delayed = retrasado; cancelled = cancelado."],
+      ["Is this flight on time?", "¿Este vuelo está a tiempo?", "Delayed = retrasado; canceled (EE. UU.) o cancelled (Reino Unido) = cancelado."],
       ["Which gate does the flight leave from?", "¿De qué puerta sale el vuelo?", "Gate = puerta de embarque."],
       ["What time does boarding start?", "¿A qué hora empieza el abordaje?", "Boarding pass = pase de abordar."],
       ["I'm here on vacation for two weeks.", "Estoy aquí de vacaciones por dos semanas.", "Respuesta típica en migración."],
@@ -72,9 +72,9 @@ window.SITUATIONS = [
         ["A", "Okay. Enjoy your stay.", "Bien. Disfrute su estadía."]] }
     ],
     practice: [
-      { t: "mc", q: "In the airport: «¿Me puede dar una silla de pasillo?»", o: ["Can I have an aisle seat?", "Can I have a hall seat?", "Can I have a corridor chair?"], a: 0, x: "Aisle seat es silla de pasillo; window seat, de ventana." },
+      { t: "mc", q: "En el aeropuerto: «¿Me puede dar una silla de pasillo?»", o: ["Can I have an aisle seat?", "Can I have a hall seat?", "Can I have a corridor chair?"], a: 0, x: "Aisle seat es silla de pasillo; window seat, de ventana." },
       { t: "fill", q: "I'd like to check ___, please.", ans: ["in"], x: "Check in = registrarse (en el aeropuerto o en el hotel)." },
-      { t: "mc", q: "The officer asks: «What's the purpose of your visit?» You answer:", o: ["I'm here on vacation.", "I'm here in vacation.", "I am of vacations."], a: 0, x: "On vacation (de vacaciones). En inglés no se usa «in» ni el plural." },
+      { t: "mc", q: "The officer asks: «What's the purpose of your visit?» You answer:", o: ["I'm here on vacation.", "I'm here in vacation.", "I am of vacations."], a: 0, x: "On vacation (de vacaciones), sin «in» y sin plural. En Reino Unido se dice «on holiday»." },
       { t: "order", words: ["My", "suitcase", "didn't", "arrive."], es: "Mi maleta no llegó.", x: "Pasado negativo: didn't + verbo base." },
       { t: "mc", q: "«Delayed» significa:", o: ["retrasado", "cancelado", "a tiempo"], a: 0, x: "Delayed = retrasado. Cancelled = cancelado. On time = a tiempo." },
       { t: "fill", q: "I have nothing to ___.", ans: ["declare"], x: "En la aduana: nothing to declare (nada que declarar)." },
@@ -105,14 +105,14 @@ window.SITUATIONS = [
         ["A", "Good afternoon, Andrés. Thanks for joining us. Can you tell me a little about yourself?", "Buenas tardes, Andrés. Gracias por acompañarnos. ¿Me puede contar un poco sobre usted?"],
         ["B", "Of course. Thank you for having me. I'm a team leader with six years of experience in customer service.", "Claro. Gracias por recibirme. Soy líder de equipo con seis años de experiencia en servicio al cliente."],
         ["A", "What are your main responsibilities in your current job?", "¿Cuáles son sus principales responsabilidades en su trabajo actual?"],
-        ["B", "I'm responsible for a team of twelve agents. I train new people, check quality and help with difficult calls.", "Estoy a cargo de un equipo de doce agentes. Capacito a la gente nueva, reviso la calidad y ayudo con las llamadas difíciles."],
+        ["B", "I'm responsible for a team of twelve agents. I train new hires, monitor call quality and help with difficult calls.", "Estoy a cargo de un equipo de doce agentes. Capacito al personal nuevo, monitoreo la calidad de las llamadas y ayudo con las llamadas difíciles."],
         ["A", "Can you give me an example of an achievement?", "¿Me puede dar un ejemplo de un logro?"],
         ["B", "Last year my team managed to raise customer satisfaction from seventy-eight to ninety percent.", "El año pasado mi equipo logró subir la satisfacción del cliente del setenta y ocho al noventa por ciento."],
         ["A", "Impressive. Why do you want to leave your current company?", "Impresionante. ¿Por qué quiere dejar su empresa actual?"],
         ["B", "I've learned a lot there, but I'm looking for a new challenge and the chance to work with international clients.", "He aprendido mucho allá, pero busco un nuevo reto y la oportunidad de trabajar con clientes internacionales."],
         ["A", "Do you have any questions for us?", "¿Tiene alguna pregunta para nosotros?"],
         ["B", "Yes. What would a typical day look like in this position?", "Sí. ¿Cómo sería un día típico en este cargo?"],
-        ["A", "You'd meet your team in the morning and spend most of the day coaching and solving escalations.", "Se reuniría con su equipo en la mañana y pasaría la mayor parte del día acompañando y resolviendo escalamientos."],
+        ["A", "You'd meet your team in the morning and spend most of the day coaching agents and handling escalations.", "Se reuniría con su equipo en la mañana y pasaría la mayor parte del día acompañando a los agentes y atendiendo escalamientos."],
         ["B", "That sounds great. What are the next steps?", "Suena muy bien. ¿Cuáles son los siguientes pasos?"],
         ["A", "We'll contact you by Friday.", "Lo contactaremos a más tardar el viernes."],
         ["B", "Perfect. I look forward to hearing from you.", "Perfecto. Quedo atento a su respuesta."]] }
@@ -139,7 +139,7 @@ window.SITUATIONS = [
       ["I completely understand your frustration.", "Entiendo completamente su molestia.", "Frase de empatía."],
       ["Could you hold for a moment, please?", "¿Me permite un momento en línea, por favor?", "Put on hold = poner en espera."],
       ["Thank you for holding.", "Gracias por esperar.", "Al volver a la llamada."],
-      ["I've just reset your connection. Could you check if it's working now?", "Acabo de reiniciar su conexión. ¿Podría verificar si ya funciona?", "Just + presente perfecto: algo que acabas de hacer."],
+      ["I've just reset your connection. Could you check if it's working now?", "Acabo de restablecer su conexión. ¿Podría verificar si ya funciona?", "Just + presente perfecto: algo que acabas de hacer."],
       ["I'm going to transfer you to the right department.", "Lo voy a transferir al área correspondiente.", "Transfer = transferir."],
       ["Since you're a loyal customer, I can offer you a special discount.", "Como usted es un cliente fiel, le puedo ofrecer un descuento especial.", "Since = como, ya que."],
       ["Would you be interested in upgrading your plan?", "¿Le interesaría mejorar su plan?", "Be interested in + -ing."],
@@ -149,9 +149,9 @@ window.SITUATIONS = [
     dialogues: [
       { title: "Soporte técnico: no funciona el internet", scene: "Un cliente llama porque su internet no funciona. Sara, la agente, lo ayuda.", a: "Sara", b: "Customer", lines: [
         ["A", "Thank you for calling Connect Telecom. My name is Sara. How can I help you today?", "Gracias por llamar a Connect Telecom. Mi nombre es Sara. ¿En qué le puedo ayudar hoy?"],
-        ["B", "Hi. My internet hasn't worked since this morning and I work from home.", "Hola. Mi internet no funciona desde esta mañana y yo trabajo desde la casa."],
+        ["B", "Hi. My internet hasn't been working since this morning, and I work from home.", "Hola. Mi internet no funciona desde esta mañana y yo trabajo desde la casa."],
         ["A", "I'm sorry to hear that. May I have your full name and account number, please?", "Lamento escuchar eso. ¿Me regala su nombre completo y su número de cuenta, por favor?"],
-        ["B", "It's Michael Brown, and the account number is 4-5-7-2-9-1.", "Es Michael Brown, y el número de cuenta es 4-5-7-2-9-1."],
+        ["B", "It's Michael Brown, and the account number is four five seven two nine one.", "Es Michael Brown, y el número de cuenta es 4-5-7-2-9-1."],
         ["A", "Thank you, Mr. Brown. For security purposes, could you confirm your date of birth?", "Gracias, señor Brown. Por seguridad, ¿podría confirmarme su fecha de nacimiento?"],
         ["B", "Sure. March twelfth, 1985.", "Claro. Doce de marzo de 1985."],
         ["A", "Perfect. Could you hold for a moment while I check your connection?", "Perfecto. ¿Me permite un momento en línea mientras reviso su conexión?"],
@@ -168,7 +168,7 @@ window.SITUATIONS = [
         ["B", "About four years.", "Unos cuatro años."],
         ["A", "Thank you for being a loyal customer. Since you've been with us so long, I can offer you a thirty percent discount for the next twelve months.", "Gracias por ser una clienta fiel. Como lleva tanto tiempo con nosotros, le puedo ofrecer un treinta por ciento de descuento durante los próximos doce meses."],
         ["B", "Really? How much would I pay?", "¿En serio? ¿Cuánto pagaría?"],
-        ["A", "Instead of fifty dollars, you'd pay thirty-five a month, with the same data and calls.", "En lugar de cincuenta dólares, pagaría treinta y cinco al mes, con los mismos datos y minutos."],
+        ["A", "Instead of fifty dollars, you'd pay thirty-five a month, with the same data and minutes.", "En lugar de cincuenta dólares, pagaría treinta y cinco al mes, con los mismos datos y minutos."],
         ["B", "That sounds much better. Okay, I'll keep the plan.", "Eso suena mucho mejor. Bueno, me quedo con el plan."],
         ["A", "Excellent. I've applied the discount and you'll receive a confirmation email in a few minutes.", "Excelente. Ya apliqué el descuento y recibirá un correo de confirmación en unos minutos."],
         ["B", "Great, thanks.", "Perfecto, gracias."],
@@ -177,7 +177,7 @@ window.SITUATIONS = [
     ],
     practice: [
       { t: "mc", q: "La forma más cortés de pedir el nombre:", o: ["May I have your full name, please?", "Give me your name.", "What is your name, you?"], a: 0, x: "May I have…? es muy amable y profesional." },
-      { t: "fill", q: "Could you hold ___ a moment, please?", ans: ["for"], x: "Hold for a moment = esperar un momento en línea." },
+      { t: "fill", q: "Could you hold ___ a moment, please?", ans: ["for", "on"], x: "Hold for a moment o hold on a moment = esperar un momento en línea." },
       { t: "mc", q: "Al volver de la espera dices:", o: ["Thank you for holding.", "Thank you for hold.", "Thanks to wait."], a: 0, x: "Después de una preposición (for) el verbo va con -ing." },
       { t: "order", words: ["Is", "there", "anything", "else", "I", "can", "help", "you", "with?"], es: "¿Hay algo más en lo que le pueda ayudar?", x: "En inglés la preposición (with) puede ir al final de la pregunta." },
       { t: "mc", q: "«Lamento escuchar eso» se dice:", o: ["I'm sorry to hear that.", "I regret to listen that.", "Sorry for hear it."], a: 0, x: "Sorry to + verbo. Hear = oír/enterarse; listen = prestar atención." },
@@ -190,7 +190,7 @@ window.SITUATIONS = [
   {
     id: "medico", ic: "🩺", t: "En el médico", lv: "A2", d: "Pedir una cita, explicar tus síntomas, entender las instrucciones y comprar el medicamento.",
     phrases: [
-      ["I'd like to make an appointment with a doctor.", "Quisiera pedir una cita con un médico.", "Make an appointment = pedir una cita."],
+      ["I'd like to make an appointment to see a doctor.", "Quisiera pedir una cita con un médico.", "Make an appointment = pedir una cita. See a doctor = ir al médico."],
       ["I don't feel well.", "No me siento bien.", "Feel well / feel sick."],
       ["I have a headache and a sore throat.", "Tengo dolor de cabeza y dolor de garganta.", "Have a headache / a stomachache / a toothache."],
       ["I've had a fever since yesterday.", "Tengo fiebre desde ayer.", "Presente perfecto con since: empezó y sigue."],
@@ -203,7 +203,7 @@ window.SITUATIONS = [
       ["Do I need a prescription?", "¿Necesito fórmula médica?", "Prescription = fórmula, receta."],
       ["Are there any side effects?", "¿Tiene efectos secundarios?", "Side effects = efectos secundarios."],
       ["It hurts when I breathe deeply.", "Me duele cuando respiro profundo.", "Breathe (verbo) / breath (sustantivo)."],
-      ["I need a medical certificate for work.", "Necesito una incapacidad para el trabajo.", "Sick note / medical certificate."]
+      ["I need a doctor's note for work.", "Necesito una incapacidad para el trabajo.", "Doctor's note (EE. UU.) o sick note (Reino Unido)."]
     ],
     dialogues: [
       { title: "En el consultorio", scene: "Camila está de viaje, se enferma y va al médico.", a: "Doctor", b: "Camila", lines: [
@@ -228,7 +228,7 @@ window.SITUATIONS = [
       { t: "order", words: ["How", "often", "should", "I", "take", "it?"], es: "¿Cada cuánto me lo tomo?", x: "How often = con qué frecuencia." },
       { t: "mc", q: "«Pedir una cita» se dice:", o: ["make an appointment", "ask a date", "do an appointment"], a: 0, x: "Make an appointment. Ojo: date es una cita romántica." },
       { t: "listen", say: "Take one tablet every eight hours for five days.", q: "¿Cada cuánto debe tomar la pastilla?", o: ["Cada 8 horas", "Cada 5 horas", "8 veces al día"], a: 0, x: "Every eight hours = cada ocho horas; for five days = durante cinco días." },
-      { t: "fill", q: "My back ___. (me duele la espalda)", ans: ["hurts"], x: "Hurt con la -s porque el sujeto es my back (tercera persona)." },
+      { t: "fill", q: "My back ___. (me duele la espalda)", ans: ["hurts", "aches"], x: "Hurts (o aches) con -s porque el sujeto es my back (tercera persona). En inglés lo que duele es el sujeto: no se dice «me hurts»." },
       { t: "mc", q: "«Prescription» significa:", o: ["fórmula médica", "prescripción de un delito", "suscripción"], a: 0, x: "Prescription = la fórmula o receta del médico." }
     ]
   }
