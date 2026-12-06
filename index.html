@@ -344,7 +344,7 @@ footer b{color:#fff}
 
 .dline.myturn .bub{outline:3px solid var(--coral);box-shadow:0 0 0 6px rgba(255,107,90,.15)}
 .dline.myturn .dwho{color:var(--coral)}
-.bact{display:flex;align-items:center;gap:8px;margin-top:6px}
+.bact{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}.bact .dgo{padding:8px 14px;font-size:13px}
 .mmic{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:#fff;font-weight:800;font-size:12px;padding:5px 12px 5px 8px;border-radius:999px}
 .mmic svg{width:16px;height:16px}
 .mmic.on{animation:pulse 1s infinite}
@@ -739,16 +739,16 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
   <div class="ex-body gut" id="exBody"></div>
 </div>
 
-<script src="practice-extra.js?v=1796576592"></script>
-<script src="vocab-extra.js?v=1796576592"></script>
-<script src="vocab.js?v=1796576592"></script>
-<script src="readings.js?v=1796576592"></script>
-<script src="explain.js?v=1796576592"></script>
-<script src="pron.js?v=1796576592"></script>
-<script src="dict.js?v=1796576592"></script>
-<script src="lessons.js?v=1796576592"></script>
-<script src="practica.js?v=1796576592"></script>
-<script src="grammar.js?v=1796576592"></script>
+<script src="practice-extra.js?v=1796576977"></script>
+<script src="vocab-extra.js?v=1796576977"></script>
+<script src="vocab.js?v=1796576977"></script>
+<script src="readings.js?v=1796576977"></script>
+<script src="explain.js?v=1796576977"></script>
+<script src="pron.js?v=1796576977"></script>
+<script src="dict.js?v=1796576977"></script>
+<script src="lessons.js?v=1796576977"></script>
+<script src="practica.js?v=1796576977"></script>
+<script src="grammar.js?v=1796576977"></script>
 <script>
 const LV=[
   {k:"A1",name:"Principiante",lo:90,hi:100,can:"Te presentas y entiendes frases muy básicas.",bg:"#FFE7A3",w:["Hello!","Hi :)"]},
@@ -1584,7 +1584,7 @@ function qResult(){
       ${a.it.t==="talk"&&a.it.model&&a.pts<1?`<div class="rx">Ejemplo de respuesta: “${esc(a.it.model)}”</div>`:""}${a.pts<1&&a.it.t!=="write"&&a.it.t!=="talk"?`<div>Correcta: <b>${esc(right(a))}</b></div>`:""}
       ${a.it.x&&a.pts<1?`<div class="rx">${esc(a.it.x)}</div>`:""}
       ${(a.it.t==="listen"||a.it.t==="talk"&&a.it.say)&&a.pts<1?`<div class="rx">El audio decía: “${esc(a.it.say)}”</div>`:""}${a.pts<1&&typeof NB_TYPES!=="undefined"&&NB_TYPES.includes(a.it.t)&&nbSentence(a.it)?`<button class="ibtn" data-why2="${ai}" style="margin:8px 0 0">🧠 ¿Por qué?</button>`:""}</li>`).join("")}</ul>
-    <div class="ex-actions"><button class="btn dark" id="qAgain">Repetir</button>${Q.passed&&c.next?`<button class="btn sun" id="qNextB">${esc(c.next.label)}</button>`:`<button class="btn sun" id="qBack">${LVBACK!=null?"Volver al temario":"Volver a los niveles"}</button>`}</div>`;
+    <div class="ex-actions"><button class="btn dark" id="qAgain">Repetir</button>${(Q.passed||c.nextAlways)&&c.next?`<button class="btn sun" id="qNextB">${esc(c.next.label)}</button>`:`<button class="btn sun" id="qBack">${LVBACK!=null?"Volver al temario":"Volver a los niveles"}</button>`}</div>`;
   $("qAgain").onclick=c.again;
   if(c.certL!=null&&Q.passed){body.querySelector(".result").insertAdjacentHTML("afterend",`<div class="certcta" style="margin-top:18px"><span>🎓</span><div><b>¡Aprobaste el nivel ${LV[c.certL].k}!</b><small>Ya puedes descargar tu certificado.</small></div><button class="btn sun" id="qCert">Ver mi certificado</button></div>`);$("qCert").onclick=()=>certView(c.certL)}
   if($("qNb"))$("qNb").onclick=nbView;
@@ -1989,7 +1989,7 @@ function lessonView(L,u,k){
     </section>
     ${les.dialogue?`<section class="lsec" id="ls-2">${sec("Conversación: "+esc(les.dialogue.title),12)}<div id="dlg"></div></section>`:""}
     ${les.reading!=null?`<section class="lsec" id="ls-${les.dialogue?3:2}">${sec("Lectura del día",8)}<button class="ritem" id="lRead"><div><b lang="en">${esc(READINGS[L][les.reading].title)}</b><span>${esc(READINGS[L][les.reading].es)} · escúchala, toca las palabras y léela en voz alta</span></div><span class="pill">${readBest(L,les.reading)!=null?`Pronunciación ${readBest(L,les.reading)} %`:"Abrir"}</span></button></section>`:""}
-    <section class="lsec" id="ls-${["",les.dialogue,les.reading!=null].filter(Boolean).length+1}">${sec("Práctica calificada",Math.max(6,Math.round(prac.length*1.1)))}
+    <section class="lsec" data-sec="practica" id="ls-${["",les.dialogue,les.reading!=null].filter(Boolean).length+1}">${sec("Práctica calificada",Math.max(6,Math.round(prac.length*1.1)))}
       <p>${prac.length+7} ejercicios, con mucha escucha y práctica oral (vas a tener que hablar), además de escritura${prac.some(x=>x.t==="order")?", ordenar frases":""}${prac.some(x=>x.t==="dict")?" y dictado":""}. Necesitas mínimo ${PASS} % para aprobar la lección.</p>
       <div class="examcta" style="margin-top:6px"><button class="btn sun" id="lPrac">${p?(p.passed?"Repetir práctica":"Intentar otra vez"):"Empezar práctica"}</button>${p?`<span class="pill">${p.passed?"✓ Aprobada":"Último"} · ${p.passed?p.best:p.last} %</span>`:""}</div>
     </section>
@@ -1998,7 +1998,7 @@ function lessonView(L,u,k){
   body.querySelector(".ltoc").onclick=e=>{const a=e.target.closest("a[data-go]");if(!a)return;e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:reduce?"auto":"smooth"})};
   body.querySelectorAll(".vchk input").forEach(x=>x.onchange=()=>{setLearned(L,x.dataset.w,x.checked);x.closest(".vw").classList.toggle("on",x.checked);render()});
   if($("lCards"))$("lCards").onclick=()=>{OV="vocab";V={L,cat:"Todas",q:"",order:"tema",mode:"cards",deck:shuffle(voc.map(v=>({...v,cat:POSCAT(v.pos),t:"Día "+me.day}))),k:0,show:false,known:0,back:()=>lessonView(L,u,k)};vRender()};
-  if(les.dialogue)dialogView(les.dialogue,{L,back:()=>lessonView(L,u,k)});
+  if(les.dialogue)dialogView(les.dialogue,{L,back:()=>lessonView(L,u,k),toPractice:()=>{lessonView(L,u,k);const sec=body.querySelector('[data-sec="practica"]');if(sec)setTimeout(()=>sec.scrollIntoView({behavior:"auto",block:"start"}),30)}});
   if($("lRead"))$("lRead").onclick=()=>reader(L,les.reading);
   if($("lPrev"))$("lPrev").onclick=()=>openStep(L,prev);
   if($("lNext"))$("lNext").onclick=()=>openStep(L,nxt);
@@ -2030,7 +2030,7 @@ function dialogView(dg,ctx){
         return `<div class="dline ${w==="A"?"a":"b"} ${D.i===j?"now":""} ${turn?"myturn":""}" data-j="${j}">
         <span class="dwho">${esc(names[w])}${turn?" · tu turno":""}</span>
         <div class="bub"><span lang="en">${esc(en)}</span>${D.showEs?`<small>${esc(es)}</small>`:""}
-          ${mine(w)?`<span class="bact"><button class="mmic ${D.recJ===j?"on":""}" data-rec="${j}" aria-label="Grabar esta línea">${ICON_MIC}<span>${D.recJ===j?"Detener":sc!=null?"Repetir":"Grabar"}</span></button><button class="mspk" data-hear="${j}" aria-label="Escuchar esta línea">${ICON_SPK}</button>${sc!=null?`<em class="sc ${sc>=80?"ok":sc>=50?"mid":"bad"}">${sc} %</em>`:""}</span>`:""}
+          ${mine(w)?`<span class="bact"><button class="mmic ${D.recJ===j?"on":""}" data-rec="${j}" aria-label="Grabar esta línea">${ICON_MIC}<span>${D.recJ===j?"Detener":sc!=null?"↻ Repetir":"Grabar"}</span></button><button class="mspk" data-hear="${j}" aria-label="Escuchar esta línea">${ICON_SPK}</button>${sc!=null?`<em class="sc ${sc>=80?"ok":sc>=50?"mid":"bad"}">${sc} %</em>`:""}${turn&&sc!=null&&D.recJ!==j?`<button class="btn sun dgo" data-dgo="${j}">Seguir →</button>`:""}</span>`:""}
           ${mine(w)&&D.heard[j]?`<small class="heard">Escuché: “${esc(D.heard[j])}”</small>`:""}
         </div></div>`}).join("")}</div>
       <div id="dTurn"></div>`;
@@ -2040,6 +2040,7 @@ function dialogView(dg,ctx){
     $("dRoleA").onclick=()=>startRole("A");$("dRoleB").onclick=()=>startRole("B");
     box.querySelectorAll(".dline").forEach(el=>el.onclick=e=>{if(e.target.closest("button"))return;if(D.mode!=="read")return;const j=+el.dataset.j;sayLine(dg.lines[j][1],dg.lines[j][0])});
     box.querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>recordLine(+b.dataset.rec));
+    box.querySelectorAll("[data-dgo]").forEach(b=>b.onclick=()=>{if(D&&+b.dataset.dgo===D.i){D.i++;draw();setTimeout(advance,250)}});
     box.querySelectorAll("[data-hear]").forEach(b=>b.onclick=()=>{const j=+b.dataset.hear;sayLine(dg.lines[j][1],D.role)});
   };
   const follow=()=>{const cl=box.querySelector(".dline.now");if(cl){const r=cl.getBoundingClientRect();if(r.bottom>innerHeight-60||r.top<80)cl.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})}};
@@ -2061,7 +2062,7 @@ function dialogView(dg,ctx){
     rec.onresult=e=>{let t="";for(let x=0;x<e.results.length;x++)t+=e.results[x][0].transcript+" ";fin=t.trim();const h=box.querySelector(`.dline[data-j="${j}"] .heard`);if(h)h.textContent=`Escuché: “${fin}”`;else{D.heard[j]=fin;draw()}};
     rec.onerror=e=>{if(e.error==="not-allowed")D.heard[j]="(El micrófono está bloqueado: permítelo en el candado de la barra de direcciones.)"};
     rec.onend=()=>{if(!D)return;D.rec=null;D.recJ=null;
-      if(fin){D.heard[j]=fin;D.scores[j]=Math.round(wordAcc(dg.lines[j][1],fin)*100);if(j===D.i){D.i++;draw();setTimeout(advance,400);return}}
+      if(fin){D.heard[j]=fin;D.scores[j]=Math.round(wordAcc(dg.lines[j][1],fin)*100)}
       draw()};
     try{rec.start();draw()}catch(e){D.rec=null;D.recJ=null}
   };
@@ -2097,8 +2098,8 @@ function sceneView(dg,ctx){
     ["A","B"].forEach(x=>{const a=$("sc"+x);a.classList.toggle("talk",x===w&&SC.playing&&!mine);a.classList.toggle("dim",x!==w);a.classList.toggle("you",SC.role===x)});
     $("scSubs").innerHTML=`<span class="swho">${esc(names[w])}${mine?" · tu turno":""}</span>
       <p class="sen" lang="en">${en.split(/\s+/).map(t=>`<span>${esc(t)}</span>`).join(" ")}</p>${SC.es?`<p class="ses">${esc(es)}</p>`:""}
-      ${mine?`<div class="sturn"><button class="mmic big ${SC.rec?"on":""}" id="scMic">${ICON_MIC}<span>${SC.rec?"Detener":sc!=null?"Repetir":"Dilo ahora"}</span></button>
-        ${sc!=null?`<em class="sc ${sc>=80?"ok":sc>=50?"mid":"bad"}">${sc} %</em><button class="chip" id="scGo">Seguir →</button>`:""}
+      ${mine?`<div class="sturn"><button class="mmic big ${SC.rec?"on":""}" id="scMic">${ICON_MIC}<span>${SC.rec?"Detener":sc!=null?"↻ Repetir":"Dilo ahora"}</span></button>
+        ${sc!=null?`<em class="sc ${sc>=80?"ok":sc>=50?"mid":"bad"}">${sc} %</em><button class="btn sun" id="scGo">Seguir →</button>`:""}
         ${SC.heard?`<small class="heard">Escuché: “${esc(SC.heard)}”</small>`:""}</div>`:""}`;
     light();$("scBar").style.width=((SC.i+1)/n*100)+"%";
     $("scPlay").textContent=SC.playing?"❚❚ Pausa":SC.ended?"↺ Ver otra vez":SC.i>0?"▶ Continuar":"▶ Ver la escena";
@@ -2126,13 +2127,13 @@ function sceneView(dg,ctx){
     r.onerror=e=>{if(SC&&e.error==="not-allowed")SC.heard="(El micrófono está bloqueado: permítelo en el candado de la barra de direcciones.)"};
     r.onend=()=>{if(!SC||SC.i!==j)return;SC.rec=null;
       if(fin){SC.heard=fin;const sc=Math.round(wordAcc(dg.lines[j][1],fin)*100);SC.scores[j]=sc;SC.w=999;paint();
-        if(sc>=50)SC.auto=setTimeout(()=>{if(SC&&SC.i===j&&!SC.rec)go(j+1,true)},1800)}else paint()};
+        /* no avanza sola: así puedes repetir la frase antes de seguir */}else paint()};
     try{r.start();paint()}catch(e){SC.rec=null}};
   const finish=()=>{const v=Object.values(SC.scores),avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
     $("scEnd").innerHTML=`<div class="rscore">${avg!=null?`<b class="big2">${avg} %</b> de tus líneas bien dichas. `:""}¿Entendiste la escena? Responde unas preguntas de lo que escuchaste.</div>
       <div class="examcta"><button class="btn sun" id="scQuiz">Preguntas de la escena</button></div>`;
     $("scQuiz").onclick=()=>{stopScene();const q=()=>runSet({L:ctx.L,title:"Escena · "+dg.title,items:sceneQuiz(dg),pass:PASS,save:()=>{},again:q,
-      passMsg:"¡Entendiste la escena!",next:{label:"Volver a la lección",go:ctx.back}});q()};
+      passMsg:"¡Entendiste la escena!",failMsg:"Repasa la conversación cuando quieras. Ahora sigue con la práctica de la lección.",nextAlways:true,next:ctx.toPractice?{label:"Ir a la práctica →",go:ctx.toPractice}:{label:"Volver a la lección",go:ctx.back}});q()};
     $("scEnd").scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})};
   $("scPlay").onclick=()=>{if(SC.playing){SC.playing=false;stopSpeak();clearInterval(SC.tick);clearTimeout(SC.auto);paint()}else go(SC.ended?0:SC.i,true)};
   $("scPrev").onclick=()=>go(SC.i-1,SC.playing);$("scNext").onclick=()=>go(SC.i+1,SC.playing);
