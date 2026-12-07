@@ -548,6 +548,7 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
 .wknums b{font-family:var(--f-display);font-size:22px}.wknums span{font-size:13px;color:var(--mute)}.wknums i{font-style:normal;font-size:12px;font-weight:800;color:var(--mute)}.wknums i.up{color:var(--ok)}.wknums i.down{color:var(--coral)}
 .wkmsg{margin:12px 0 0;font-weight:700}
 @media (max-width:700px){.wkgrid{grid-template-columns:1fr}.wkbox{padding:16px}}
+.ptsline{font-size:13px;color:var(--mute);margin-top:2px}.ptsline b{color:var(--ink)}
 /* herramientas flotantes: diccionario, traductor y voz */
 .fab{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--navy);color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(24,32,58,.55)}
 .fab:hover{background:#26305a}.fab svg{width:20px;height:20px}
@@ -739,16 +740,16 @@ td.lvl b{font-family:var(--f-display);font-size:16px}
   <div class="ex-body gut" id="exBody"></div>
 </div>
 
-<script src="practice-extra.js?v=1796577335"></script>
-<script src="vocab-extra.js?v=1796577335"></script>
-<script src="vocab.js?v=1796577335"></script>
-<script src="readings.js?v=1796577335"></script>
-<script src="explain.js?v=1796577335"></script>
-<script src="pron.js?v=1796577335"></script>
-<script src="dict.js?v=1796577335"></script>
-<script src="lessons.js?v=1796577335"></script>
-<script src="practica.js?v=1796577335"></script>
-<script src="grammar.js?v=1796577335"></script>
+<script src="practice-extra.js?v=1796607658"></script>
+<script src="vocab-extra.js?v=1796607658"></script>
+<script src="vocab.js?v=1796607658"></script>
+<script src="readings.js?v=1796607658"></script>
+<script src="explain.js?v=1796607658"></script>
+<script src="pron.js?v=1796607658"></script>
+<script src="dict.js?v=1796607658"></script>
+<script src="lessons.js?v=1796607658"></script>
+<script src="practica.js?v=1796607658"></script>
+<script src="grammar.js?v=1796607658"></script>
 <script>
 const LV=[
   {k:"A1",name:"Principiante",lo:90,hi:100,can:"Te presentas y entiendes frases muy básicas.",bg:"#FFE7A3",w:["Hello!","Hi :)"]},
@@ -1542,6 +1543,14 @@ function qRender(){
   }
   $("next").onclick=qNext;
 }
+/* puntaje proporcional para oral y dictado: el % de palabras bien es lo que vale la pregunta.
+   Con 90 % o más cuenta completa (para no castigar fallas del reconocedor de voz); en frases orales
+   de 3 palabras o menos, fallar solo una también cuenta completa */
+function ptsOf(a,target,oral){if(a>=.9)return 1;
+  const n=(String(target).match(/[A-Za-zÀ-ÿ0-9']+(?:-[A-Za-zÀ-ÿ0-9']+)*/g)||[]).flatMap(pieces).length;
+  if(oral&&n>=2&&n<=3&&a>=(n-1)/n-.001)return 1;
+  return Math.round(a*100)/100}
+const fmtPts=x=>(Math.round(x*100)/100).toLocaleString("es-CO");
 function qNext(){
   /* si todavía estabas grabando, se califica con lo que alcanzaste a decir */
   if(rec&&!Q.said&&Q.live)Q.said=Q.live;Q.live="";
@@ -1549,7 +1558,7 @@ function qNext(){
   const it=Q.items[Q.i];let pts=0,given="",acc=null;
   if(it.t==="mc"||it.t==="listen"){pts=Q.sel===it.a?1:0;given=it.o[Q.sel]}
   if(it.t==="order"){given=Q.ord.picked.map(x=>x.w).join(" ");const nz=t=>t.toLowerCase().replace(/[.,!?¿¡]/g,"").replace(/\s+/g," ").trim();pts=nz(given)===nz(it.words.join(" "))?1:0;Q.ord=null}
-  if(it.t==="dict"){given=Q.typed.trim();const a=wordAcc(it.say,given);pts=a>=.95?1:a>=.75?.5:0;acc=Math.round(a*100)}
+  if(it.t==="dict"){given=Q.typed.trim();const a=wordAcc(it.say,given);pts=ptsOf(a,it.say,false);acc=Math.round(a*100)}
   if(it.t==="fill"){const v=Q.typed.trim().toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ");pts=it.ans.some(x=>x.trim().toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ")===v)?1:0;given=Q.typed.trim()}
   if(it.t==="write"){
     /* mitad por la calidad del texto (reglas) y mitad por usar lo que pide la consigna */
@@ -1563,7 +1572,7 @@ function qNext(){
   if(it.t==="talk"){const said=Q.said||"",n=norm(said).length,low=" "+said.toLowerCase()+" ",ratio=Math.min(1,n/(it.min||20));
     const miss=(it.keys||[]).filter(g=>!g.some(k=>low.includes(k.toLowerCase())));const cov=it.keys&&it.keys.length?1-miss.length/it.keys.length:ratio;
     pts=said?Math.round((ratio*.6+cov*.4)*100)/100:0;if(pts>=.95)pts=1;given=said||"(sin grabación)";acc=Math.round(pts*100);Q.ans.push({it,pts,given,acc,miss});}
-  if(it.t==="oral"){const a=Q.said?wordAcc(it.text,Q.said):0;pts=a>=.85?1:a>=.6?.5:0;given=Q.said||"(sin grabación)";acc=Math.round(a*100)}
+  if(it.t==="oral"){const a=Q.said?wordAcc(it.text,Q.said):0;pts=ptsOf(a,it.text,true);given=Q.said||"(sin grabación)";acc=Math.round(a*100)}
   if(it.t!=="write"&&it.t!=="talk")Q.ans.push({it,pts,given,acc});
   Q.i++;Q.sel=null;Q.plays=0;Q.typed="";Q.said="";Q.err=null;Q.noMic=false;Q.ord=null;
   if(Q.i>=Q.items.length){
@@ -1585,7 +1594,8 @@ function qResult(){
     ${Q.saved?`<div class="tipbox" style="margin-top:22px">📒 ${Q.saved===1?"La pregunta que fallaste quedó guardada":`Las ${Q.saved} preguntas que fallaste quedaron guardadas`} en tu <button class="linkbtn" id="qNb">cuaderno de errores</button>. Te las vuelvo a preguntar mañana. Toca «🧠 ¿Por qué?» para entender cada una.</div>`:""}
     <ul class="review">${Q.ans.map((a,ai)=>`<li class="${a.pts===1?"ok":a.pts>0?"half":""}">
       <div class="rq"><span class="tagline">${kind[a.it.t]}</span>${esc(a.it.t==="oral"?"Decir en voz alta: “"+a.it.text+"”":a.it.t==="order"?"Ordenar: "+(a.it.es||""):a.it.t==="dict"?"Dictado":a.it.q)}</div>
-      <div>Tu respuesta: <b>${esc(a.given||"—")}</b>${a.it.t==="oral"&&a.acc!=null&&a.given!=="(sin grabación)"?` · ${a.acc} % de palabras correctas`:""}${a.it.t==="write"||a.it.t==="talk"?` · ${a.acc} % (estimación automática)`:""}</div>
+      <div>Tu respuesta: <b>${esc(a.given||"—")}</b>${(a.it.t==="oral"||a.it.t==="dict")&&a.acc!=null&&a.given!=="(sin grabación)"?` · ${a.acc} % de palabras correctas`:""}${a.it.t==="write"||a.it.t==="talk"?` · ${a.acc} % (estimación automática)`:""}</div>
+      ${["oral","dict","write","talk"].includes(a.it.t)?`<div class="ptsline">Vale <b>${fmtPts(a.pts)}</b> de 1 punto${a.pts===1&&a.acc!=null&&a.acc<100?(a.acc>=90?" (con 90 % o más cuenta completa)":" (frase corta: un solo error cuenta completa)"):""}</div>`:""}
       ${(a.it.t==="write"||a.it.t==="talk")&&a.miss&&a.miss.length?`<div class="rx">Te faltó usar: ${a.miss.map(g=>esc(g.join(" / "))).join(" · ")}</div>`:""}
       ${a.it.t==="talk"&&a.it.model&&a.pts<1?`<div class="rx">Ejemplo de respuesta: “${esc(a.it.model)}”</div>`:""}${a.pts<1&&a.it.t!=="write"&&a.it.t!=="talk"?`<div>Correcta: <b>${esc(right(a))}</b></div>`:""}
       ${a.it.x&&a.pts<1?`<div class="rx">${esc(a.it.x)}</div>`:""}
